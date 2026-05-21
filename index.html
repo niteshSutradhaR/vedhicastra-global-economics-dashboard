@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VedhicAstra | Global Economics Mundane Dashboard 2026</title>
+
+  <!-- CDNs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #08111f;
+      --bg2: #0b1729;
+      --panel: rgba(255,255,255,.075);
+      --panel2: rgba(255,255,255,.105);
+      --stroke: rgba(255,255,255,.14);
+      --stroke2: rgba(255,255,255,.22);
+      --text: #f8fafc;
+      --muted: #a8b3c7;
+      --gold: #f6c76a;
+      --amber: #f59e0b;
+      --blue: #60a5fa;
+      --cyan: #67e8f9;
+      --green: #4ade80;
+      --red: #fb7185;
+      --purple: #c084fc;
+      --pink: #f472b6;
+      --orange: #fb923c;
+      --shadow: 0 28px 80px rgba(0,0,0,.35);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --font: 'Inter', system-ui, -apple-system, Segoe UI, sans-serif;
+      --display: 'Playfair Display', Georgia, serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: var(--font);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(246,199,106,.22), transparent 32%),
+        radial-gradient(circle at 90% 10%, rgba(96,165,250,.18), transparent 30%),
+        radial-gradient(circle at 45% 50%, rgba(192,132,252,.11), transparent 35%),
+        linear-gradient(135deg, var(--bg), #050814 58%, #0d1224);
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at center, black, transparent 70%);
+      opacity: .65;
+      z-index: -1;
+    }
+
+    .app-shell { display: grid; grid-template-columns: 290px minmax(0, 1fr); min-height: 100vh; }
+    .sidebar {
+      position: sticky; top: 0; height: 100vh; padding: 22px;
+      border-right: 1px solid var(--stroke);
+      background: rgba(4, 9, 18, .72);
+      backdrop-filter: blur(18px);
+      overflow: auto;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 24px;
+    }
+    .brand-mark {
+      width: 46px; height: 46px; border-radius: 16px;
+      background: conic-gradient(from 210deg, var(--gold), var(--blue), var(--purple), var(--gold));
+      display:grid; place-items:center; box-shadow: 0 10px 38px rgba(246,199,106,.24);
+      color:#07111f; font-weight:900; font-size: 20px;
+    }
+    .brand-title { font-weight: 900; letter-spacing: -.04em; font-size: 18px; }
+    .brand-sub { font-size: 11px; color: var(--muted); margin-top: 2px; text-transform: uppercase; letter-spacing: .12em; }
+
+    .nav-title { color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; margin: 18px 0 10px; }
+    .nav-btn {
+      width:100%; border: 1px solid transparent; background: transparent; color: var(--muted);
+      display:flex; align-items:center; justify-content:space-between; gap:8px; padding: 12px 13px; border-radius: 14px;
+      cursor:pointer; transition:.18s ease; font-weight:700; text-align:left; font-size: 14px;
+    }
+    .nav-btn:hover { color: var(--text); background: rgba(255,255,255,.06); }
+    .nav-btn.active { color: var(--text); background: linear-gradient(135deg, rgba(246,199,106,.18), rgba(96,165,250,.12)); border-color: var(--stroke2); }
+    .nav-dot { width: 8px; height:8px; border-radius:999px; background: var(--gold); opacity: .8; }
+
+    .content { padding: 28px; max-width: 1600px; width: 100%; margin: 0 auto; }
+    .hero {
+      position: relative; overflow: hidden; border:1px solid var(--stroke); border-radius: var(--radius-xl); padding: 34px;
+      background:
+        linear-gradient(130deg, rgba(255,255,255,.12), rgba(255,255,255,.05)),
+        radial-gradient(circle at 82% 20%, rgba(246,199,106,.22), transparent 28%),
+        radial-gradient(circle at 20% 90%, rgba(96,165,250,.16), transparent 34%);
+      box-shadow: var(--shadow);
+    }
+    .hero::after {
+      content:"♃"; position:absolute; right: 38px; top: 10px; font-family: serif; font-size: 190px; line-height:1;
+      color: rgba(246,199,106,.11); filter: blur(.2px);
+    }
+    .eyebrow {
+      display:inline-flex; align-items:center; gap:8px; color: var(--gold); background: rgba(246,199,106,.1);
+      border:1px solid rgba(246,199,106,.22); border-radius:999px; padding:8px 12px; font-size:12px; font-weight:800;
+      text-transform:uppercase; letter-spacing:.1em;
+    }
+    h1 {
+      font-family: var(--display); font-size: clamp(40px, 6vw, 78px); line-height:.94; margin: 18px 0 14px;
+      letter-spacing: -.06em; max-width: 980px;
+    }
+    .hero p { color: #dbe5f5; max-width: 920px; line-height: 1.75; font-size: 16px; margin: 0; }
+    .hero-meta { display:flex; gap:10px; flex-wrap:wrap; margin-top: 22px; }
+    .pill {
+      border:1px solid var(--stroke); background: rgba(5,12,24,.56); color: #d9e4f6; border-radius: 999px; padding: 9px 12px;
+      font-size: 12px; font-weight: 750;
+    }
+
+    .toolbar {
+      display:flex; justify-content:space-between; gap: 14px; align-items:center; flex-wrap:wrap;
+      margin: 22px 0;
+      padding: 14px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.06);
+      border-radius: 18px;
+      backdrop-filter: blur(16px);
+    }
+    .control-group { display:flex; gap: 10px; flex-wrap:wrap; align-items:center; }
+    select, input {
+      background: rgba(6,14,28,.88); color: var(--text); border:1px solid var(--stroke2); border-radius: 13px;
+      padding: 11px 12px; outline: none; font-weight: 700;
+    }
+    input { min-width: 260px; }
+    .btn {
+      border:1px solid var(--stroke2); color: var(--text); background: rgba(255,255,255,.08); border-radius: 13px;
+      padding: 11px 13px; font-weight: 850; cursor: pointer;
+    }
+    .btn:hover { background: rgba(255,255,255,.14); }
+
+    .grid { display:grid; gap: 18px; }
+    .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 18px; }
+    .two-col { grid-template-columns: 1.15fr .85fr; }
+    .three-col { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .panel {
+      border:1px solid var(--stroke); border-radius: var(--radius-lg); background: var(--panel); box-shadow: var(--shadow);
+      backdrop-filter: blur(18px); padding: 20px; overflow:hidden;
+    }
+    .panel-header { display:flex; justify-content:space-between; align-items:flex-start; gap: 14px; margin-bottom: 16px; }
+    .panel-title { font-size: 18px; font-weight: 900; letter-spacing:-.02em; margin: 0; }
+    .panel-sub { color: var(--muted); font-size: 13px; line-height:1.6; margin-top: 5px; }
+    .kpi-card {
+      min-height: 154px; position: relative;
+      border:1px solid var(--stroke); border-radius: 20px; padding: 18px; overflow:hidden;
+      background: linear-gradient(145deg, rgba(255,255,255,.1), rgba(255,255,255,.045));
+    }
+    .kpi-card::after {
+      content:""; position:absolute; inset:auto -30px -50px auto; width:130px; height:130px; border-radius:999px;
+      background: var(--accent, rgba(246,199,106,.25)); filter: blur(26px); opacity:.7;
+    }
+    .kpi-label { color: var(--muted); font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: .1em; }
+    .kpi-value { font-size: 25px; font-weight: 950; line-height: 1.1; margin: 11px 0 8px; letter-spacing:-.045em; position:relative; z-index:1; }
+    .kpi-note { color: #d7e3f7; font-size: 13px; line-height: 1.55; position:relative; z-index:1; }
+
+    .tab-section { display:none; animation: fade .24s ease; }
+    .tab-section.active { display:block; }
+    @keyframes fade { from { opacity:0; transform: translateY(4px); } to { opacity:1; transform:none; } }
+
+    .timeline {
+      position: relative; display:grid; gap: 13px;
+    }
+    .phase-card, .risk-card, .event-card {
+      border:1px solid var(--stroke); background: rgba(7,16,32,.72); border-radius: 18px; padding: 16px;
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+    }
+    .phase-card:hover, .risk-card:hover, .event-card:hover { transform: translateY(-2px); border-color: rgba(246,199,106,.35); background: rgba(9,20,40,.9); }
+    .row-top { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+    .card-title { font-weight: 950; font-size: 16px; letter-spacing:-.025em; }
+    .date-badge {
+      white-space:nowrap; color:#111827; background: var(--gold); border-radius:999px; padding:6px 10px; font-size: 11px; font-weight:900;
+    }
+    .body-text { color:#d2ddf1; font-size: 13px; line-height:1.65; margin-top:10px; }
+    .tag-row { display:flex; gap:7px; flex-wrap:wrap; margin-top:12px; }
+    .tag {
+      border:1px solid var(--stroke); border-radius:999px; color:#cbd8ed; background: rgba(255,255,255,.05); padding:6px 8px; font-size:11px; font-weight:800;
+    }
+
+    .score-bars { display:grid; gap: 10px; margin-top: 12px; }
+    .score-item { display:grid; grid-template-columns: 140px 1fr 36px; gap: 10px; align-items:center; font-size: 12px; color: #dbe5f6; }
+    .bar-bg { height: 9px; background: rgba(255,255,255,.11); border-radius:999px; overflow:hidden; }
+    .bar-fill { height:100%; width:0%; border-radius:999px; background: linear-gradient(90deg, var(--blue), var(--gold), var(--red)); transition: width .4s ease; }
+
+    .heatmap {
+      display:grid; grid-template-columns: 170px repeat(5, minmax(110px,1fr)); gap: 6px; overflow:auto; padding-bottom: 4px;
+    }
+    .heat-cell {
+      min-height: 54px; border:1px solid rgba(255,255,255,.08); border-radius: 13px; padding: 10px; background: rgba(255,255,255,.055);
+      display:flex; flex-direction:column; justify-content:center; gap:4px;
+    }
+    .heat-cell.head { color: var(--gold); font-weight: 950; background: rgba(246,199,106,.1); }
+    .heat-dim { color: var(--muted); font-size: 12px; font-weight: 850; }
+    .heat-val { font-weight: 950; font-size: 18px; }
+
+    .sector-grid { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+    .sector-card {
+      border:1px solid var(--stroke); background: rgba(255,255,255,.062); border-radius: 18px; padding: 16px; cursor:pointer;
+    }
+    .sector-card.active { border-color: rgba(246,199,106,.55); box-shadow: 0 0 0 1px rgba(246,199,106,.15) inset; }
+    .sector-title { font-weight: 950; line-height: 1.22; }
+    .mini-metrics { display:grid; grid-template-columns: repeat(2,1fr); gap: 8px; margin: 12px 0; }
+    .metric-box { background: rgba(0,0,0,.22); border:1px solid var(--stroke); border-radius: 13px; padding: 10px; }
+    .metric-label { color: var(--muted); font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; }
+    .metric-value { font-size: 22px; font-weight: 950; margin-top: 3px; }
+
+    .eclipse-wrap { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+    .eclipse-card {
+      position:relative; min-height: 360px; border-radius: 24px; overflow:hidden; padding: 22px; border:1px solid var(--stroke);
+      background: radial-gradient(circle at 50% 20%, rgba(246,199,106,.28), transparent 24%),
+        linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.04));
+    }
+    .eclipse-orb {
+      position:absolute; right: 28px; top: 28px; width: 116px; height:116px; border-radius:999px;
+      background: radial-gradient(circle at 35% 35%, #fff7d6, #f6c76a 35%, #6b2500 62%, #050814 64%);
+      box-shadow: 0 0 60px rgba(246,199,106,.28);
+      opacity:.75;
+    }
+    .eclipse-card.lunar .eclipse-orb {
+      background: radial-gradient(circle at 35% 35%, #e5efff, #8fb7ff 36%, #263b6d 62%, #050814 64%);
+      box-shadow: 0 0 60px rgba(96,165,250,.26);
+    }
+    .eclipse-content { position:relative; z-index: 1; max-width: 520px; }
+    .big-date { font-size: 40px; font-weight: 950; letter-spacing:-.06em; margin: 12px 0; }
+
+    .logic-table { width:100%; border-collapse: collapse; font-size: 13px; }
+    .logic-table th, .logic-table td { padding: 12px; border-bottom: 1px solid var(--stroke); text-align:left; vertical-align: top; }
+    .logic-table th { color: var(--gold); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+    .json-box {
+      max-height: 420px; overflow:auto; border:1px solid var(--stroke); border-radius: 18px; padding:16px;
+      background: rgba(0,0,0,.36); color:#dce8ff; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height:1.6;
+    }
+
+    .chart-box { height: 340px; position:relative; }
+    .chart-box.tall { height: 470px; }
+
+    .muted { color: var(--muted); }
+    .gold { color: var(--gold); }
+    .danger { color: var(--red); }
+    .success { color: var(--green); }
+    .small { font-size: 12px; }
+    .divider { height:1px; background: var(--stroke); margin: 18px 0; }
+
+    @media (max-width: 1150px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar { position: relative; height: auto; }
+      .nav-group { display:grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+      .kpi-grid, .two-col, .three-col, .sector-grid, .eclipse-wrap { grid-template-columns: 1fr; }
+      .content { padding: 18px; }
+      .hero { padding: 24px; }
+    }
+
+    @media (max-width: 700px) {
+      .nav-group { grid-template-columns: 1fr; }
+      .score-item { grid-template-columns: 95px 1fr 30px; }
+      .hero::after { display:none; }
+      .toolbar { align-items: stretch; }
+      .control-group, select, input, .btn { width: 100%; }
+      input { min-width: 0; }
+      .heatmap { grid-template-columns: 140px repeat(5, 100px); }
+    }
+
+    @media print {
+      body { background: #fff; color: #111; }
+      .sidebar, .toolbar { display:none; }
+      .content { padding:0; }
+      .panel, .hero, .kpi-card { box-shadow:none; background:#fff; color:#111; border-color:#ccc; break-inside: avoid; }
+      .tab-section { display:block !important; }
+    }
+  </style>
+</head>
+
+<body>
+<script id="dashboard-data" type="application/json">{"analysis_context": {"system": "Vedic Mundane Astrology", "ayanamsa": "Lahiri", "period": {"start": "2026-06-01", "end": "2026-10-31"}, "primary_focus": "Global Economics", "central_planet": "Jupiter", "ignore_fields": ["house", "bhava", "ruler_of", "is_in"], "include": ["nakshatra_transits", "pada_transits", "sign_ingress", "retrograde_direct_changes", "combustion", "eclipses", "rahu_ketu_axis", "planetary_dignity", "planetary_relationship", "speed"]}, "planet_roles": {"Sun": {"mundane_domain": ["governments", "heads_of_state", "national_confidence", "tax_policy", "central_authority", "public_visibility", "gold", "energy_policy"], "economic_effect": "Shows state direction, leadership confidence, tax/fiscal policy, sovereign authority, and visibility of national economic decisions."}, "Moon": {"mundane_domain": ["public_mood", "masses", "food", "water", "households", "consumption", "market_sentiment", "liquidity_emotion"], "economic_effect": "Times short-term market mood, panic, public reaction, food/water concerns, household consumption, and emotional liquidity swings."}, "Mars": {"mundane_domain": ["war", "military", "fire", "energy_shocks", "accidents", "infrastructure_damage", "weapons", "metals", "aggressive_policy", "industrial_disruption"], "economic_effect": "Acts as a hard trigger. Mars can convert slow economic pressure into visible conflict, supply disruption, sanctions, oil shocks, fires, crashes, or military escalation.", "priority": "high"}, "Mercury": {"mundane_domain": ["trade", "markets", "currency", "commerce", "media", "data", "contracts", "logistics", "banking_communication", "stock_market_narratives"], "economic_effect": "Shows trade flows, communication, market narratives, policy messaging, speculation, and currency/trading volatility."}, "Jupiter": {"mundane_domain": ["banking", "wealth", "treasury", "law", "global_finance", "credit", "growth", "food_security", "public_welfare", "institutional_protection"], "economic_effect": "Main stabilizer and expansion planet. In Cancer, Jupiter emphasizes protection, reserves, food security, banks, welfare spending, domestic growth, and liquidity support.", "priority": "primary"}, "Venus": {"mundane_domain": ["consumption", "luxury", "diplomacy", "agreements", "currencies", "comfort", "retail", "public_peace", "entertainment"], "economic_effect": "Shows consumer demand, diplomacy, trade agreements, luxury sectors, currency softness/strength, and public appetite for comfort."}, "Saturn": {"mundane_domain": ["recession", "labor", "debt", "delays", "shipping", "oil_routes", "institutions", "structural_stress", "shortage", "austerity"], "economic_effect": "Shows structural pressure, delays, scarcity, recessionary drag, institutional stress, debt burden, and slow correction."}, "Rahu": {"mundane_domain": ["shocks", "technology", "cyber", "aviation", "speculation", "bubbles", "sanctions", "mass_anxiety", "foreign_influence", "unconventional_events"], "economic_effect": "Amplifies instability and distortion. Rahu can create bubbles, cyber shocks, technological mania, sudden foreign pressure, and unpredictable market behavior.", "priority": "high"}, "Ketu": {"mundane_domain": ["collapse", "detachment", "separatism", "authority_breakdown", "old_power_structures", "sudden_loss", "spiritual_disillusionment", "political_delegitimization"], "economic_effect": "Cuts attachment and weakens the material confidence of the sign/nakshatra it occupies. In Leo/Magha, it challenges rulers, dynasties, heads of state, and old authority structures.", "priority": "high"}}, "nakshatra_indications": {"Ashwini": {"general": ["speed", "emergency_response", "medicine", "repair", "new_start", "sudden_movement"], "economic": ["rapid_policy_response", "emergency_liquidity", "healthcare_spending", "transport_speed", "volatile_openings"], "mars_effect": "Very sharp. Can show sudden military action, emergency mobilization, accidents, fires, or fast market reversals."}, "Bharani": {"general": ["pressure", "containment", "taxation", "death_rebirth", "burden", "enforcement"], "economic": ["regulatory_pressure", "tax_burden", "debt_collection", "labor_stress", "financial_squeeze"], "mars_effect": "Harsh pressure. Can indicate coercive state action, military pressure, industrial stress, and public anger over costs."}, "Krittika": {"general": ["cutting", "fire", "purification", "weapons", "separation", "decisive_action"], "economic": ["price_cuts_or_spikes", "supply_cutoff", "tariffs", "fuel_fire_risk", "military_spending", "hard_policy_decision"], "mars_effect": "Highly combustible. Strong risk of war rhetoric, fire events, energy disruption, industrial accidents, or sharp market correction."}, "Rohini": {"general": ["fertility", "food", "agriculture", "growth", "wealth", "land", "comfort"], "economic": ["food_prices", "agriculture", "real_estate", "commodities", "consumer_goods", "wealth_accumulation"]}, "Mrigashirsha": {"general": ["search", "movement", "trade", "curiosity", "negotiation", "restlessness"], "economic": ["trade_search", "supply_chain_rerouting", "market_exploration", "commodity_movement", "uncertain_demand"], "mars_effect": "Can create restless military probing, border movement, logistics stress, or speculative commodity moves."}, "Ardra": {"general": ["storm", "shock", "destruction", "technology", "grief", "disruption", "reset"], "economic": ["market_volatility", "cyber_disruption", "media_panic", "storm_damage", "tech_selloff_or_surge", "supply_chain_disruption"], "mars_effect": "Very disruptive. Can trigger accidents, explosions, war news, cyber conflict, or severe market swings."}, "Punarvasu": {"general": ["return", "restoration", "recovery", "renewal", "shelter", "rebuilding"], "economic": ["recovery_policy", "stimulus", "banking_support", "trade_reopening", "food_security", "restoration_after_loss"], "jupiter_effect": "Very important because Jupiter owns Punarvasu. When Jupiter enters Cancer Punarvasu 4, restoration becomes material, domestic, protective, and food/banking oriented."}, "Pushya": {"general": ["nourishment", "protection", "institutions", "cows", "food", "support", "growth"], "economic": ["subsidies", "central_bank_support", "food_policy", "public_welfare", "banking_liquidity", "institutional_rescue"], "jupiter_effect": "Highly supportive for economic protection, welfare, food supply, banking support, and national reserve-building."}, "Ashlesha": {"general": ["serpents", "binding", "poison", "secrecy", "manipulation", "hidden_control"], "economic": ["hidden_debt", "financial_manipulation", "sanctions", "currency_traps", "cartels", "corruption_exposure", "toxic_assets"], "jupiter_effect": "Jupiter here may expose or attempt to regulate hidden financial poison, debt traps, or manipulative systems."}, "Magha": {"general": ["ancestors", "thrones", "royalty", "authority", "lineage", "old_power"], "economic": ["sovereign_authority", "leadership_confidence", "state_wealth", "dynastic_power", "capital_control", "prestige_economics"], "ketu_effect": "Ketu in Magha weakens old power structures, rulers, dynasties, political legitimacy, and centralized authority."}, "Purva Phalguni": {"general": ["pleasure", "luxury", "rest", "contracts", "creativity", "relationships"], "economic": ["luxury_spending", "entertainment", "tourism", "consumer_leisure", "diplomacy", "elite_consumption"]}, "Uttara Phalguni": {"general": ["agreements", "contracts", "patronage", "alliances", "social_order"], "economic": ["trade_treaties", "legal_agreements", "labor_contracts", "public_private_partnerships", "long_term_deals"]}, "Hasta": {"general": ["hands", "skill", "craft", "control", "manual_work", "precision"], "economic": ["manufacturing", "labor_skill", "small_business", "craft_industry", "market_handling", "administrative_control"]}, "Chitra": {"general": ["design", "construction", "architecture", "beauty", "engineering", "visibility"], "economic": ["infrastructure", "real_estate", "construction", "metals", "engineering", "public_projects"], "mars_effect": "Can activate construction, military engineering, infrastructure damage, or metals volatility."}, "Swati": {"general": ["wind", "trade", "independence", "markets", "movement", "scattering"], "economic": ["global_trade", "currency_fluctuation", "market_freedom", "air_transport", "volatile_capital_flows"]}, "Vishakha": {"general": ["ambition", "targets", "competition", "alliances", "branching"], "economic": ["competitive_growth", "trade_blocks", "strategic alliances", "market_rivalry", "geopolitical_economic_goals"]}, "Anuradha": {"general": ["friendship", "alliances", "networks", "devotion", "organized_groups"], "economic": ["trade_alliances", "diplomatic blocs", "institutional cooperation", "supply partnerships"]}, "Jyeshtha": {"general": ["seniority", "power", "protection", "crisis_command", "elite_control"], "economic": ["centralized_financial_control", "elite_capital", "security_spending", "crisis_policy", "currency_defense"]}, "Mula": {"general": ["root", "destruction", "investigation", "uprooting", "deep_cause"], "economic": ["root_cause_crisis", "deleveraging", "collapse_of_weak_structures", "commodity_roots", "supply_origin_disruption"]}, "Purva Ashadha": {"general": ["declaration", "victory", "water", "campaign", "assertion"], "economic": ["policy_campaign", "water_resources", "trade_confidence", "public_persuasion", "commodity_assertion"]}, "Uttara Ashadha": {"general": ["final_victory", "law", "order", "governance", "durability"], "economic": ["long_term_policy", "sovereign_law", "institutional_decision", "global_order", "fiscal_discipline"]}, "Shravana": {"general": ["listening", "information", "routes", "learning", "public_message"], "economic": ["policy_communication", "transport_routes", "market_guidance", "public_broadcasting", "education_economy"]}, "Dhanishtha": {"general": ["wealth", "rhythm", "metals", "music", "groups", "resources"], "economic": ["metals", "industrial_output", "resource_wealth", "military_rhythm", "oil_and_mining", "capital_concentration"], "rahu_effect": "Rahu in Dhanishtha can amplify resource conflict, metals speculation, military-industrial activity, mining/oil stress, and wealth concentration."}, "Shatabhisha": {"general": ["healing", "secrecy", "networks", "medicine", "technology", "isolation"], "economic": ["cyber_risk", "medical_economy", "technology_networks", "sanctions", "aviation", "systemic_hidden_crisis"], "rahu_effect": "Rahu in Shatabhisha strongly amplifies cyber, medical, network, aviation, surveillance, sanctions, and hidden systemic risk."}, "Purva Bhadrapada": {"general": ["extremes", "fire", "ideology", "austerity", "radicalism"], "economic": ["extreme_policy", "ideological_markets", "financial_austerity", "shock_restructuring", "public_fear"]}, "Uttara Bhadrapada": {"general": ["depth", "stability", "hidden_support", "endurance", "deep_water"], "economic": ["deep_liquidity", "hidden_debt", "long_term_institutional_support", "ocean_routes", "quiet_restructuring"], "saturn_effect": "Saturn here creates deep structural burdens, oceanic/shipping pressure, hidden debt, and slow institutional correction."}, "Revati": {"general": ["journey", "safe_passage", "completion", "herds", "roads", "migration"], "economic": ["shipping", "logistics", "migration", "transport", "supply_chain_closure", "end_of_cycle"], "saturn_effect": "Saturn in Revati can slow transport, shipping, migration, roads, fuel movement, and supply completion."}}, "event_schema": {"transit_event": {"planet": "string", "event_type": "SIGN_INGRESS | NAKSHATRA_INGRESS | PADA_INGRESS | RETROGRADE | DIRECT | COMBUSTION | ECLIPSE", "datetime_local": "YYYY-MM-DD HH:mm", "datetime_utc": "YYYY-MM-DD HH:mm | null", "longitude_sidereal": "number", "sign": "string", "nakshatra": "string", "pada": "number", "previous_sign": "string | null", "previous_nakshatra": "string | null", "previous_pada": "number | null", "motion": "direct | retrograde", "speed": "number | null", "dignity": "string | null", "economic_weight": "low | medium | high | extreme", "interpretation_tags": ["string"], "mundane_economic_indication": "string"}, "eclipse_event": {"type": "SOLAR | LUNAR", "datetime_utc": "YYYY-MM-DD HH:mm", "sidereal_axis": {"sun": {"sign": "string", "nakshatra": "string", "pada": "number | null"}, "moon": {"sign": "string", "nakshatra": "string", "pada": "number | null"}, "rahu": {"sign": "string", "nakshatra": "string", "pada": "number | null"}, "ketu": {"sign": "string", "nakshatra": "string", "pada": "number | null"}}, "visibility_regions": ["string"], "economic_weight": "extreme", "mundane_economic_indication": "string"}}, "sample_locked_events_from_shared_data": [{"planet": "Jupiter", "event_type": "SIGN_INGRESS", "datetime_local": "2026-06-01 20:20", "longitude_sidereal": 90.000078, "sign": "Cancer", "nakshatra": "Punarvasu", "pada": 4, "previous_sign": "Gemini", "previous_nakshatra": "Punarvasu", "previous_pada": 3, "motion": "direct", "speed": 0.18965144, "dignity": "Exaltation zone in Cancer", "economic_weight": "extreme", "interpretation_tags": ["economic_protection", "banking_support", "food_security", "domestic_recovery", "welfare_policy", "liquidity_support"], "mundane_economic_indication": "Major shift from trade/information uncertainty to domestic economic protection, food security, banking support, and public welfare."}, {"planet": "Mercury", "event_type": "NAKSHATRA_INGRESS", "datetime_local": "2026-06-02 00:41", "longitude_sidereal": 66.66688, "sign": "Gemini", "nakshatra": "Ardra", "pada": 1, "previous_sign": "Gemini", "previous_nakshatra": "Mrigashirsha", "previous_pada": 4, "motion": "direct", "speed": 1.67066752, "dignity": null, "economic_weight": "high", "interpretation_tags": ["market_volatility", "media_shock", "trade_disruption", "cyber_noise", "policy_confusion"], "mundane_economic_indication": "Trade, markets, data, media, and currencies enter a stormy phase. This can create volatility around Jupiter's stabilizing Cancer ingress."}, {"planet": "Mars", "event_type": "PADA_INGRESS", "datetime_local": "2026-06-02 12:47", "longitude_sidereal": 16.666995, "sign": "Aries", "nakshatra": "Bharani", "pada": 2, "previous_sign": "Aries", "previous_nakshatra": "Bharani", "previous_pada": 1, "motion": "direct", "speed": 0.73968051, "dignity": "Own sign / Mooltrikona", "economic_weight": "high", "interpretation_tags": ["pressure", "military_activation", "tax_or_regulatory_squeeze", "industrial_stress", "supply_chain_pressure"], "mundane_economic_indication": "Mars in Bharani intensifies pressure, enforcement, military urgency, taxation/regulatory burden, and stress on labor or industrial systems."}, {"planet": "Mars", "event_type": "PADA_INGRESS", "datetime_local": "2026-06-07 01:15", "longitude_sidereal": 20.000286, "sign": "Aries", "nakshatra": "Bharani", "pada": 3, "previous_sign": "Aries", "previous_nakshatra": "Bharani", "previous_pada": 2, "motion": "direct", "speed": 0.73557892, "dignity": "Own sign / Mooltrikona", "economic_weight": "high", "interpretation_tags": ["escalation", "coercive_policy", "supply_pressure", "resource_stress", "public_anger"], "mundane_economic_indication": "Mars moves deeper into Bharani, increasing the chance that economic recovery attempts face pressure from conflict, enforcement, inflation anger, or hard state action."}, {"planet": "Sun", "event_type": "NAKSHATRA_INGRESS", "datetime_local": "2026-06-08 08:03", "longitude_sidereal": 53.333783, "sign": "Taurus", "nakshatra": "Mrigashirsha", "pada": 1, "previous_sign": "Taurus", "previous_nakshatra": "Rohini", "previous_pada": 4, "motion": "direct", "speed": 0.95668716, "dignity": "Enemy sign", "economic_weight": "medium", "interpretation_tags": ["trade_search", "commodity_movement", "policy_uncertainty", "food_to_trade_shift"], "mundane_economic_indication": "Government focus shifts from Rohini's food/commodity stability themes toward Mrigashirsha's searching, trade rerouting, and policy exploration."}], "eclipse_watchlist": [{"type": "SOLAR", "date": "2026-08-12", "source_confirmation": "NASA future eclipse list", "working_sidereal_nakshatra": "Ashlesha", "working_sign": "Cancer", "status": "approximate_until_ephemeris_data_is_provided", "economic_weight": "extreme", "mundane_economic_indication": "Solar eclipse in Cancer/Ashlesha zone would indicate stress on governments, food security, national protection, liquidity, banking psychology, hidden financial manipulation, and public trust."}, {"type": "LUNAR", "date_utc": "2026-08-28", "source_confirmation": "NASA lunar eclipse list", "working_moon_nakshatra": "Shatabhisha", "working_moon_sign": "Aquarius", "working_sun_nakshatra": "Magha/Purva Phalguni border", "working_sun_sign": "Leo", "status": "approximate_until_ephemeris_data_is_provided", "economic_weight": "extreme", "mundane_economic_indication": "Lunar eclipse across Aquarius-Leo would strongly activate public anxiety, technology networks, cyber/medical systems, leadership legitimacy, and mass-market sentiment."}], "angular_patterns_and_yogas": {"source_positions": {"Sun": {"longitude_sidereal": 33.363056, "sign": "Taurus", "nakshatra": "Krittika", "pada": 3}, "Moon": {"longitude_sidereal": 57.540556, "sign": "Taurus", "nakshatra": "Mrigashirsha", "pada": 2}, "Mars": {"longitude_sidereal": 5.4625, "sign": "Aries", "nakshatra": "Ashwini", "pada": 2}, "Mercury": {"longitude_sidereal": 38.152222, "sign": "Taurus", "nakshatra": "Krittika", "pada": 4}, "Jupiter": {"longitude_sidereal": 87.41, "sign": "Gemini", "nakshatra": "Punarvasu", "pada": 3}, "Venus": {"longitude_sidereal": 65.150278, "sign": "Gemini", "nakshatra": "Mrigashirsha", "pada": 4}, "Saturn": {"longitude_sidereal": 346.775556, "sign": "Pisces", "nakshatra": "Revati", "pada": 1}, "Rahu": {"longitude_sidereal": 310.654167, "sign": "Aquarius", "nakshatra": "Shatabhisha", "pada": 2}, "Ketu": {"longitude_sidereal": 130.654167, "sign": "Leo", "nakshatra": "Magha", "pada": 4}}, "degree_based_contacts": [{"name": "Sun-Mercury conjunction", "planets": ["Sun", "Mercury"], "angular_separation_degrees": 4.789167, "orb_strength": "strong", "vedic_pattern": "Budha-Aditya type conjunction", "condition": "Mercury is close to Sun, so combustion/overheating of Mercury themes should be considered.", "economic_weight": "high", "mundane_economic_indication": "Strong government-market communication, fiscal or trade announcements, policy messaging, taxation themes, media narratives, and commercial decision-making. Because Mercury is close to Sun, the same pattern can create confused messaging, overconfident market interpretation, or data being dominated by political authority."}, {"name": "Moon-Venus close contact", "planets": ["Moon", "Venus"], "angular_separation_degrees": 7.609722, "orb_strength": "moderate_to_strong", "vedic_pattern": "Chandra-Shukra sambandha by close degree contact", "condition": "Moon is in Taurus/Mrigashirsha and Venus is in Gemini/Mrigashirsha, creating a cross-sign nakshatra continuity.", "economic_weight": "high", "mundane_economic_indication": "Supports public consumption, food, retail, luxury demand, comfort spending, market liquidity, and consumer mood. Because both are connected through Mrigashirsha, demand may be restless, experimental, and trade-search oriented rather than stable."}, {"name": "Jupiter-Venus same sign relationship", "planets": ["Jupiter", "Venus"], "angular_separation_degrees": 22.259722, "orb_strength": "wide", "vedic_pattern": "Guru-Shukra sambandha by same sign in Gemini", "condition": "Both benefics are in Gemini, but Jupiter is in enemy sign and Venus is in Mercury's sign.", "economic_weight": "medium_high", "mundane_economic_indication": "Growth and consumption themes combine through trade, communication, agreements, education, media, and commerce. Because the conjunction is wide and in Gemini, this is more supportive for negotiations and market narratives than for stable material expansion."}, {"name": "Rahu-Ketu opposition", "planets": ["Rahu", "Ketu"], "angular_separation_degrees": 180.0, "orb_strength": "exact", "vedic_pattern": "Nodal axis", "axis": "Aquarius Shatabhisha / Leo Magha", "economic_weight": "extreme", "mundane_economic_indication": "Major collective axis between technology, networks, medicine, cyber systems, surveillance, and mass anxiety on one side; rulers, dynasties, political authority, state prestige, and leadership legitimacy on the other. This is a key political-economy instability axis."}, {"name": "Mercury-Rahu near square", "planets": ["Mercury", "Rahu"], "angular_separation_degrees": 87.498056, "orb_strength": "moderate", "western_aspect_equivalent": "square-like tension", "vedic_relevance": "Not a classical graha drishti, but useful as a mundane angular stress indicator.", "economic_weight": "medium_high", "mundane_economic_indication": "Data, trade, media, currency, and market communication are under disruptive Rahu influence. This can show cyber-news shocks, misinformation, speculative trading, algorithmic volatility, or confusion in financial communication."}, {"name": "Mars-Venus near sextile", "planets": ["Mars", "Venus"], "angular_separation_degrees": 59.687778, "orb_strength": "strong", "western_aspect_equivalent": "sextile", "vedic_relevance": "Not a classical Vedic aspect, but useful for timing economic flow between military/energy pressure and consumption/trade sectors.", "economic_weight": "medium", "mundane_economic_indication": "Mars pressure can stimulate Venusian markets such as trade, retail, luxury, diplomacy, and currencies. This may show defense-linked commerce, energy-driven pricing in consumer goods, or diplomacy reacting to conflict pressure."}], "vedic_sign_aspects": [{"name": "Saturn 3rd aspect to Taurus cluster", "aspecting_planet": "Saturn", "from_sign": "Pisces", "aspect_type": "Saturn special 3rd aspect", "aspected_sign": "Taurus", "aspected_planets": ["Sun", "Moon", "Mercury"], "economic_weight": "high", "mundane_economic_indication": "Saturn pressures Taurus themes: food, agriculture, commodities, money, banks, stored wealth, land, public comfort, and market confidence. Since Sun, Moon, and Mercury are all in Taurus, this can show delayed policy response, cautious markets, pressure on food/commodity prices, and austerity affecting public sentiment."}, {"name": "Jupiter 9th aspect to Rahu", "aspecting_planet": "Jupiter", "from_sign": "Gemini", "aspect_type": "Jupiter special 9th aspect", "aspected_sign": "Aquarius", "aspected_planets": ["Rahu"], "economic_weight": "high", "mundane_economic_indication": "Jupiter expands and moralizes Rahu's Aquarius/Shatabhisha themes: technology, AI, cyber systems, medical networks, aviation, surveillance, and speculative innovation. This can support tech growth and institutional regulation, but can also inflate bubbles, narratives, and systemic network risk."}, {"name": "Rahu 5th aspect to Gemini benefics", "aspecting_planet": "Rahu", "from_sign": "Aquarius", "aspect_type": "Rahu 5th aspect, if using 5/7/9 node aspects", "aspected_sign": "Gemini", "aspected_planets": ["Venus", "Jupiter"], "economic_weight": "high", "mundane_economic_indication": "Rahu influences Gemini trade, media, commerce, diplomacy, and financial narratives through Venus and Jupiter. This can amplify speculative optimism, tech-linked trade, AI/media bubbles, unusual diplomatic deals, and distorted growth narratives."}, {"name": "Ketu 7th aspect to Rahu", "aspecting_planet": "Ketu", "from_sign": "Leo", "aspect_type": "Nodal opposition", "aspected_sign": "Aquarius", "aspected_planets": ["Rahu"], "economic_weight": "extreme", "mundane_economic_indication": "The Leo-Aquarius axis is fully activated. Old authority, rulers, dynasties, and centralized prestige face detachment or breakdown, while Aquarius-side networks, technology, cyber systems, medical systems, and mass movements become amplified."}], "cluster_patterns": [{"name": "Aries-Taurus-Gemini economic activation band", "involved_signs": ["Aries", "Taurus", "Gemini"], "involved_planets": {"Aries": ["Mars"], "Taurus": ["Sun", "Moon", "Mercury"], "Gemini": ["Venus", "Jupiter"]}, "economic_weight": "extreme", "mundane_economic_indication": "A continuous activation chain is formed: Mars in Aries creates action, conflict, enforcement, and energy pressure; Taurus planets show impact on food, commodities, money, public comfort, and stored wealth; Gemini planets transfer the pressure into trade, markets, media, logistics, contracts, and financial narratives. This is a major global economics signature."}, {"name": "Taurus wealth and commodity cluster under Saturn pressure", "involved_sign": "Taurus", "involved_planets": ["Sun", "Moon", "Mercury"], "external_pressure": "Saturn 3rd aspect from Pisces", "economic_weight": "high", "mundane_economic_indication": "Government confidence, public mood, markets, food prices, commodities, banking communication, and public purchasing power are clustered in Taurus but pressured by Saturn. This can show attempts to stabilize prices while facing structural delays, debt pressure, transport issues, or reduced confidence."}, {"name": "Gemini trade and narrative benefic cluster", "involved_sign": "Gemini", "involved_planets": ["Venus", "Jupiter"], "economic_weight": "medium_high", "mundane_economic_indication": "Trade, diplomacy, agreements, market narratives, education, media, and commerce receive benefic emphasis. However, Jupiter is still in enemy sign before entering Cancer, so the promise of growth is present but not fully grounded yet."}], "yoga_like_mundane_patterns": [{"name": "Budha-Aditya Yoga variant", "planets": ["Sun", "Mercury"], "sign": "Taurus", "nakshatra_zone": "Krittika", "status": "present_but_modified", "modifying_factors": ["Mercury is close to Sun and may be combust", "Both are under Saturn's 3rd aspect to Taurus by sign", "Krittika adds cutting, taxation, heat, fire, and decisive policy themes"], "economic_weight": "high", "mundane_economic_indication": "Government communication, taxation, fiscal policy, trade rules, commercial data, and market messaging become very important. The modified condition warns of policy overreach, confusing announcements, or markets reacting sharply to official statements."}, {"name": "Chandra-Shukra consumption pattern", "planets": ["Moon", "Venus"], "nakshatra_connection": "Both connected to Mrigashirsha zone", "status": "present_by_close_degree_and_nakshatra_continuity", "modifying_factors": ["Moon is strong in Taurus", "Venus is in Gemini", "Mrigashirsha creates searching, mobility, trade exploration, and unstable demand"], "economic_weight": "high", "mundane_economic_indication": "Public demand, food, retail, liquidity, beauty/luxury, entertainment, and consumer sectors receive support. However, demand may be restless and shifting, not deeply stable."}, {"name": "Rahu-Ketu authority versus networks axis", "planets": ["Rahu", "Ketu"], "axis": "Aquarius Shatabhisha / Leo Magha", "status": "strongly_present", "economic_weight": "extreme", "mundane_economic_indication": "Technology networks, cyber systems, medical systems, surveillance, aviation, and collective movements are amplified, while old authority, dynasties, rulers, national prestige, and centralized power structures are weakened or destabilized. This can create leadership-risk premium in markets."}, {"name": "Jupiter-Rahu expansion distortion pattern", "planets": ["Jupiter", "Rahu"], "relationship": "Jupiter 9th aspect to Rahu by sign; Rahu 5th aspect back to Gemini if node aspects are used", "status": "present", "economic_weight": "high", "mundane_economic_indication": "Growth narratives may concentrate around technology, AI, cyber systems, medical networks, aviation, and speculative innovation. This can be materially positive for tech expansion, but it also increases risk of bubbles, overvaluation, regulatory shocks, and mass psychology-driven market moves."}], "overall_pattern_summary": {"dominant_configuration": "Mars-led action pressure feeding into Taurus wealth/commodity cluster and Gemini trade/market cluster, while Rahu-Ketu destabilize the authority-network axis.", "economic_bias": "Mixed. Jupiter and Venus support trade and recovery narratives, Moon supports consumption and liquidity, but Saturn pressures Taurus resources and Rahu-Ketu create political-technological instability.", "most_sensitive_domains": ["food_prices", "commodities", "currency_and_trade", "government_policy_messaging", "technology_and_cyber_systems", "public_market_sentiment", "leadership_confidence", "energy_and_military_pressure"], "risk_statement": "The chart supports recovery attempts and market narratives, but the angular pattern shows that confidence can be disturbed by policy confusion, Saturnian structural pressure, Mars-led conflict or energy shocks, and Rahu-Ketu disruptions across technology and political authority."}}, "metadata": {"title": "Vedic Mundane Global Economics Analysis", "version": "v3_dashboard_enriched", "status": "complete_interpretive_model", "system": "Vedic Mundane Astrology", "ayanamsa": "Lahiri", "node_type": "mean_Rahu_Ketu", "period": {"start": "2026-06-01", "end": "2026-10-31"}, "primary_focus": "Global Economics", "central_planet": "Jupiter", "source_layers_included": ["analysis_context", "planet_roles", "nakshatra_indications", "event_schema", "sample_locked_events_from_shared_data", "angular_patterns_and_yogas"], "completed_layers_added": ["final_mundane_economic_verdict", "jupiter_backbone", "saturn_structural_pressure", "mars_trigger_timeline", "mercury_trade_currency_timeline", "venus_consumption_currency_diplomacy_timeline", "rahu_ketu_axis", "eclipse_analysis", "monthly_synthesis", "phase_labels", "sector_analysis", "risk_windows", "scoring_model", "planetary_trigger_logic", "dashboard_config"], "data_note": "This export combines the original JSON framework and angular/yoga JSON with the completed interpretive mundane-economic analysis. Dashboard placeholders like pending/if applicable are replaced by final interpretive labels. Exact daily Moon nakshatra transits are not enumerated; Moon is integrated through eclipse and sentiment logic.", "enrichment_status": "dashboard_ready_v1", "enriched_from": "vedic_global_economics_full_analysis_json.json", "enrichment_note": "Original interpretive model preserved; dashboard-ready normalized layers added at top level."}, "final_mundane_economic_verdict": {"overall_bias": "protective_recovery_but_not_stable_bull_market", "headline": "Protection cycle disturbed by shock cycles", "summary": "Jupiter enters Cancer and tries to protect the global economy through food security, banking support, liquidity, welfare, domestic economic protection, and institutional rescue. But Mars, Rahu/Ketu, Saturn, Mercury retrogrades, Venus retrograde, and the August eclipse season repeatedly disturb this recovery.", "best_support_window": "2026-06-18 to 2026-08-18", "highest_shock_window": "2026-08-12 to 2026-09-02", "hidden_financial_risk_window": "2026-08-18 to 2026-10-31", "policy_intervention_window": "2026-09-18 to 2026-10-17", "revision_window": "2026-10-03 to 2026-10-31", "most_sensitive_domains": ["food security", "banking liquidity", "oil and metals", "currency and trade", "technology and cyber systems", "leadership legitimacy", "debt and sanctions"], "economic_bias_json": {"economic_bias": "protective_recovery_with_repeated_shock_windows", "main_support": "Jupiter in Cancer", "main_risks": ["Mars conflict and energy triggers", "Saturn structural drag", "Rahu-Ketu technology-authority instability", "Mercury retrograde market confusion", "Venus retrograde currency/diplomacy/consumption distortion", "August eclipse season"]}}, "jupiter_backbone": {"main_statement": "Jupiter in Cancer is the central stabilizing and protective economic force for June-October 2026.", "full_period": {"from": "2026-06-01 20:20", "to": "2026-10-31", "sign": "Cancer", "core_effect": "Food security, domestic protection, banks, welfare, public shelter, reserves, institutional support, liquidity, and rescue economics."}, "phases": [{"period": "2026-06-01 to 2026-06-18", "sign": "Cancer", "nakshatra": "Punarvasu", "pada": 4, "label": "Recovery begins", "economic_meaning": "Policy correction, rescue attempts, recovery from instability, domestic protection, food/banking-oriented restoration.", "dashboard_bias": "recovery_ignition_under_volatility"}, {"period": "2026-06-18 to 2026-08-18", "sign": "Cancer", "nakshatra": "Pushya", "label": "Strongest protection phase", "economic_meaning": "Subsidies, central-bank support, welfare, food supply, banking liquidity, national reserves, institutional rescue.", "dashboard_bias": "maximum_supportive_phase"}, {"period": "2026-08-18 to 2026-10-31", "sign": "Cancer", "nakshatra": "Ashlesha", "label": "Hidden financial risk and rescue phase", "economic_meaning": "Hidden debt, liquidity traps, currency manipulation, sanctions, toxic assets, secret agreements, cartel behavior, financial poison exposure.", "dashboard_bias": "hidden_risk_exposure_with_protection_attempts"}, {"period": "2026-10-31 onward", "sign": "Leo", "nakshatra": "Magha", "label": "Authority and sovereign power shift", "economic_meaning": "Sovereign power, rulers, prestige economics, state authority, national confidence. Because Ketu is already in Magha/Leo, this shift occurs in a weakened authority field.", "dashboard_bias": "power_shift_under_authority_delegitimization"}], "interpretive_summary": "Jupiter shifts the global economy from Gemini-type recovery based on trade, contracts, narratives, and negotiation into Cancer-type recovery based on food, banks, public welfare, domestic protection, and institutional rescue. The strongest support window is Jupiter in Pushya, 18 June to 18 August. The hidden risk period begins when Jupiter enters Ashlesha on 18 August."}, "saturn_structural_pressure": {"main_statement": "Saturn does not cancel Jupiter's recovery, but delays and burdens it through debt, logistics, fuel movement, labor pressure, and institutional drag.", "transit_timeline": [{"date": "2026-07-02", "event": "Saturn Revati Pada 2", "meaning": "Shipping, roads, migration, fuel movement, logistics, and end-of-cycle pressures intensify."}, {"date": "2026-07-26", "event": "Saturn retrograde begins", "meaning": "Structural delays, old debt, unresolved logistics, and institutional bottlenecks intensify."}, {"date": "2026-08-20", "event": "Saturn back to Revati Pada 1", "meaning": "Transport/logistics burdens return to earlier unresolved themes."}, {"date": "2026-10-09", "event": "Saturn enters Uttara Bhadrapada 4", "meaning": "Deep debt, hidden liquidity, oceanic/shipping pressure, and long-term institutional correction become stronger."}], "sign_aspects_from_pisces": [{"aspect": "3rd aspect", "aspected_sign": "Taurus", "affected_domains": ["food", "agriculture", "commodities", "stored wealth", "banks", "public comfort", "purchasing power"], "economic_meaning": "Food-price burden, slow commodity movement, delayed price relief, strain on public purchasing power, conservative market mood, and austerity pressure."}, {"aspect": "7th aspect", "aspected_sign": "Virgo", "affected_domains": ["labor", "health systems", "accounting", "services", "logistics", "data", "small business"], "economic_meaning": "Labor discipline, health-sector strain, accounting corrections, auditing, and service-sector pressure."}, {"aspect": "10th aspect", "aspected_sign": "Sagittarius", "affected_domains": ["law", "global order", "long-distance trade", "ideology", "universities", "international treaties"], "economic_meaning": "Legal pressure, global policy restructuring, treaty stress, ideological economic blocs, and restrictions on international trade/movement."}], "conclusion": {"saturn_effect": "recovery_delayed_by_debt_logistics_and_structural_pressure", "affected_domains": ["shipping", "fuel movement", "food prices", "labor", "services", "global legal order", "debt"]}}, "mars_trigger_timeline": {"main_statement": "Mars is the main shock trigger. It converts background pressure into conflict, energy shock, accidents, fires, military pressure, supply cuts, sanctions, and aggressive state action.", "phases": [{"period": "until 2026-06-16", "sign": "Aries", "nakshatra": "Bharani", "economic_meaning": "Enforcement, tax pressure, military pressure, industrial stress, public anger, coercive policy."}, {"period": "2026-06-16 to 2026-07-04", "nakshatra": "Krittika", "economic_meaning": "Fire, weapons, energy shocks, tariffs, supply cuts, hard policy decisions, military expenditure."}, {"period": "2026-07-04 to 2026-07-23", "nakshatra": "Rohini", "economic_meaning": "Food, agriculture, commodities, land, stored wealth under Mars pressure."}, {"period": "2026-07-23 to 2026-08-12", "nakshatra": "Mrigashirsha", "economic_meaning": "Supply-chain rerouting, trade movement, border probing, commodity speculation, unstable logistics."}, {"period": "2026-08-12 to 2026-09-02", "nakshatra": "Ardra", "economic_meaning": "Severe volatility, storms, cyber conflict, accidents, explosions, war news, media panic, supply-chain disruption.", "importance": "Highest Mars shock period because Mars enters Ardra on the solar eclipse day."}, {"period": "2026-09-02 to 2026-09-24", "nakshatra": "Punarvasu", "economic_meaning": "Repair after shock, rebuilding, negotiations, recovery attempt after disruption."}, {"period": "2026-09-24 to 2026-10-17", "nakshatra": "Pushya", "economic_meaning": "Aggressive state involvement in food security, welfare, banking protection, logistics, and institutional support."}, {"period": "2026-10-17 onward", "nakshatra": "Ashlesha", "economic_meaning": "Hidden conflict, covert pressure, sanctions, intelligence operations, financial poison, covert liquidity pressure."}], "sign_aspects": [{"period": "Mars in Aries until 2026-06-20", "aspects": [{"aspect": "4th", "sign": "Cancer", "meaning": "Mars pressurizes the sign Jupiter is entering; crisis-response economics, emergency policy, military spending, and public-protection stress."}, {"aspect": "7th", "sign": "Libra", "meaning": "Pressure on diplomacy, trade balance, treaties, currencies, and alliances."}, {"aspect": "8th", "sign": "Scorpio", "meaning": "Pressure on hidden resources, covert conflict, insurance, crisis financing, and deep financial structures."}]}, {"period": "Mars in Taurus from 2026-06-20 to 2026-08-02", "aspects": [{"aspect": "4th", "sign": "Leo", "meaning": "Pressure on rulers, state prestige, leadership confidence, and political authority."}, {"aspect": "7th", "sign": "Scorpio", "meaning": "Hidden resources, crisis finance, and covert pressure intensify."}, {"aspect": "8th", "sign": "Sagittarius", "meaning": "Pressure on global law, long-distance trade, treaties, ideological blocs, and international order."}]}, {"period": "Mars in Gemini from 2026-08-02 to 2026-09-18", "aspects": [{"aspect": "4th", "sign": "Virgo", "meaning": "Pressure on labor, data, services, health systems, logistics, small business, and accounting."}, {"aspect": "7th", "sign": "Sagittarius", "meaning": "Pressure on treaties, international trade, law, ideology, and global order."}, {"aspect": "8th", "sign": "Capricorn", "meaning": "Pressure on governments, institutions, infrastructure, heavy industry, regulation, and state machinery."}]}, {"period": "Mars in Cancer from 2026-09-18 onward", "aspects": [{"aspect": "4th", "sign": "Libra", "meaning": "Aggressive pressure on trade, diplomacy, currencies, alliances, and international balance."}, {"aspect": "7th", "sign": "Capricorn", "meaning": "Pressure on state machinery, infrastructure, institutions, regulation, and governments."}, {"aspect": "8th", "sign": "Aquarius", "meaning": "Pressure on technology, networks, cyber systems, aviation, social movements, and collective systems."}], "jupiter_connection": "Mars joins Jupiter by sign in Cancer from 18 September, creating a Guru-Mangal type mundane combination by sign. Jupiter is protective; Mars is debilitated and aggressive. This indicates emergency measures to protect food, banks, public welfare, homeland security, and domestic systems."}]}, "mercury_trade_currency_timeline": {"main_statement": "Mercury controls market interpretation, trade, contracts, currencies, data, media, logistics, and policy messaging throughout the period.", "key_phases": [{"date": "2026-06-02", "event": "Mercury enters Ardra", "economic_meaning": "Market/media volatility, cyber noise, policy confusion, trade disruption, data shock."}, {"date": "2026-06-11", "event": "Mercury enters Punarvasu", "economic_meaning": "Trade repair, renegotiation, recovery messaging, policy correction."}, {"date": "2026-06-22", "event": "Mercury enters Cancer", "economic_meaning": "Banking, food, welfare, domestic-policy and public-protection communication."}, {"period": "2026-06-29 to 2026-07-23", "event": "Mercury retrograde", "economic_meaning": "Market confusion, contract revision, policy reversal, delayed implementation, unclear messaging, trade uncertainty."}, {"date": "2026-08-05", "event": "Mercury re-enters Cancer", "economic_meaning": "Domestic-policy and banking/food communication returns."}, {"date": "2026-08-08", "event": "Mercury enters Pushya", "economic_meaning": "Central-bank, welfare, food, subsidy, and institutional messaging."}, {"date": "2026-08-15", "event": "Mercury enters Ashlesha", "economic_meaning": "Hidden clauses, financial secrecy, currency manipulation, unclear deals, covert negotiation."}, {"date": "2026-08-22", "event": "Mercury enters Leo/Magha zone", "economic_meaning": "Leadership messaging, state prestige, authority narratives."}, {"date": "2026-09-26", "event": "Mercury enters Libra/Chitra zone", "economic_meaning": "Trade, diplomacy, legal balance, contracts, and alliance negotiations."}, {"period": "2026-10-24 onward", "event": "Mercury retrograde in Libra/Vishakha", "economic_meaning": "Treaties, currencies, diplomacy, trade alliances, legal settlements and international agreements undergo revision."}], "conclusion": "Mercury repeatedly complicates Jupiter's protective economics through trade/currency confusion and retrograde revision. Its first retrograde complicates Jupiter's Pushya protection phase; its late October retrograde disturbs trade and diplomacy during Jupiter's transition toward Leo/Magha."}, "venus_consumption_currency_diplomacy_timeline": {"main_statement": "Venus tracks consumption, luxury, diplomacy, currencies, agreements, retail, comfort, and public peace appetite.", "key_phases": [{"date": "2026-06-08", "event": "Venus enters Cancer/Punarvasu 4", "economic_meaning": "Consumer relief, domestic comfort, household support, softening of public mood."}, {"date": "2026-06-11", "event": "Venus enters Pushya", "economic_meaning": "Food, welfare, household protection, consumer support, institutional comfort."}, {"date": "2026-06-22", "event": "Venus enters Ashlesha", "economic_meaning": "Luxury debt, hidden financial temptation, currency softness, seductive but risky financial behavior."}, {"date": "2026-07-04", "event": "Venus enters Leo/Magha", "economic_meaning": "Elite spending, royal/political spectacle, prestige consumption, ruler optics."}, {"date": "2026-07-16", "event": "Venus enters Purva Phalguni", "economic_meaning": "Luxury, tourism, entertainment, leisure, pleasure economy."}, {"date": "2026-07-28", "event": "Venus enters Uttara Phalguni", "economic_meaning": "Agreements, contracts, alliances, trade diplomacy."}, {"date": "2026-08-01", "event": "Venus enters Virgo", "economic_meaning": "Venus debilitated zone begins; consumption, luxury, diplomacy and currencies become more fragile."}, {"date": "2026-08-11", "event": "Venus enters Hasta", "economic_meaning": "Labor, manufacturing, service economy, practical skill, hands-on markets."}, {"date": "2026-08-25", "event": "Venus enters Chitra", "economic_meaning": "Construction, design, infrastructure, metals, real estate aesthetics."}, {"date": "2026-09-02", "event": "Venus enters Libra", "economic_meaning": "Own-sign Venus improves diplomacy, trade balance, agreements, currency harmony, and market aesthetics."}, {"date": "2026-09-11", "event": "Venus enters Swati", "economic_meaning": "Global trade, currency movement, capital flows, air transport, market independence."}, {"date": "2026-10-03", "event": "Venus retrograde begins", "economic_meaning": "Currencies, diplomacy, trade balance, luxury markets, consumption, alliances and public comfort undergo revision."}, {"date": "2026-10-23", "event": "Venus retrogrades into Chitra", "economic_meaning": "Infrastructure, design, real estate, metals, construction and diplomatic agreements are reconsidered."}], "conclusion": "Venus supports recovery in June and early July, becomes more complicated in Virgo/August, improves temporarily in Libra/September, and then turns revisionary after 03 October."}, "rahu_ketu_axis": {"main_statement": "Rahu-Ketu form the background axis of technology/network/resource amplification versus authority/leadership delegitimization.", "rahu_phases": [{"period": "until 2026-08-01", "sign": "Aquarius", "nakshatra": "Shatabhisha", "themes": ["cyber systems", "medicine", "networks", "AI/tech", "surveillance", "aviation", "sanctions", "hidden systemic risk"], "economic_meaning": "Supports tech expansion but also tech instability, cyber shocks, surveillance issues, medical-system risk, and network anxiety."}, {"period": "from 2026-08-01 onward", "sign": "Aquarius", "nakshatra": "Dhanishtha", "themes": ["metals", "mining", "oil and gas", "industrial rhythm", "military-industrial systems", "resource wealth", "drums of war"], "economic_meaning": "Global risk shifts from pure cyber/medical/network instability toward resources, metals, oil, mining, wealth concentration, and war economy."}], "ketu_phase": {"period": "entire June-October 2026 period", "sign": "Leo", "nakshatra": "Magha", "themes": ["rulers", "presidents", "dynasties", "old elites", "national prestige", "centralized authority", "royal symbolism"], "economic_meaning": "Ketu in Magha weakens old authority, leadership confidence, sovereign prestige, dynastic power, and centralized political control. This creates leadership risk premium in markets."}, "ketu_magha_effect": {"ketu_magha_effect": "delegitimization_of_old_power_structures", "economic_result": ["leadership risk premium", "sovereign confidence issues", "policy instability", "market concern around rulers or governments"]}}, "eclipse_analysis": {"source_note": "NASA lists the 12 August 2026 total solar eclipse and 28 August 2026 partial lunar eclipse. The sidereal placements below are finalized in the model using Lahiri-style calculation with mean nodes.", "solar_eclipse_2026_08_12": {"date": "2026-08-12", "type": "Total Solar Eclipse", "sidereal_positions": {"sun": {"sign": "Cancer", "degree": "25°48′", "nakshatra": "Ashlesha", "pada": 3}, "moon": {"sign": "Cancer", "degree": "25°54′", "nakshatra": "Ashlesha", "pada": 3}, "rahu_mean": {"sign": "Aquarius", "degree": "06°05′", "nakshatra": "Dhanishtha", "pada": 4}, "ketu_mean": {"sign": "Leo", "degree": "06°05′", "nakshatra": "Magha", "pada": 2}}, "correction": "The solar eclipse is not simply a Shatabhisha Rahu event. By mean-node calculation, Rahu has already moved into Dhanishtha Pada 4 by the time of the eclipse.", "combined_signature": ["Ashlesha Sun/Moon", "Rahu in Dhanishtha", "Ketu in Magha"], "ashlesha_eclipse_meaning": ["hidden control", "debt traps", "secret liquidity", "toxic assets", "manipulation", "sanctions", "banking psychology", "cartel behavior"], "rahu_dhanishtha_meaning": ["metals", "oil and gas", "resource conflict", "mining", "military-industrial expansion", "wealth concentration"], "ketu_magha_meaning": ["cuts rulers", "cuts dynasties", "weakens old political authority", "weakens prestige", "challenges leadership confidence"], "economic_theme": "hidden_financial_pressure_meets_resource_and_leadership_shock", "high_risk_domains": ["banking confidence", "food security", "liquidity", "hidden debt", "oil and metals", "sanctions", "leadership credibility", "state control"], "mundane_interpretation": "This is one of the most important windows of the whole period. It can expose hidden financial/control structures while Rahu in Dhanishtha amplifies resource, metal, oil, and military-industrial themes, and Ketu in Magha weakens old authority."}, "lunar_eclipse_2026_08_28": {"date": "2026-08-28", "type": "Partial Lunar Eclipse", "sidereal_positions": {"sun": {"sign": "Leo", "degree": "10°40′", "nakshatra": "Magha", "pada": 4}, "moon": {"sign": "Aquarius", "degree": "10°37′", "nakshatra": "Shatabhisha", "pada": 1}, "rahu_mean": {"sign": "Aquarius", "degree": "05°16′", "nakshatra": "Dhanishtha", "pada": 4}, "ketu_mean": {"sign": "Leo", "degree": "05°16′", "nakshatra": "Magha", "pada": 2}}, "combined_signature": ["Moon in Shatabhisha", "Sun in Magha", "Rahu in Dhanishtha", "Ketu in Magha"], "economic_theme": "public_network_anxiety_against_leadership_legitimacy", "moon_shatabhisha_meaning": ["public anxiety", "cyber systems", "medical systems", "networks", "aviation", "surveillance", "mass fear", "hidden systemic problems"], "sun_magha_meaning": ["rulers", "presidents", "dynasties", "state prestige", "leadership legitimacy"], "high_risk_domains": ["technology", "cybersecurity", "AI and tech markets", "aviation", "medical systems", "public fear", "leadership confidence", "market sentiment", "currency volatility"], "mundane_interpretation": "This eclipse is more psychological and market-sentiment oriented than the solar eclipse. The solar eclipse hits hidden financial/control structures; the lunar eclipse hits public anxiety, networks, and leadership legitimacy."}}, "locked_sample_transit_events_from_shared_data": [{"planet": "Jupiter", "event_type": "SIGN_INGRESS", "datetime_local": "2026-06-01 20:20", "longitude_sidereal": 90.000078, "sign": "Cancer", "nakshatra": "Punarvasu", "pada": 4, "previous_sign": "Gemini", "previous_nakshatra": "Punarvasu", "previous_pada": 3, "motion": "direct", "speed": 0.18965144, "dignity": "Exaltation zone in Cancer", "economic_weight": "extreme", "interpretation_tags": ["economic_protection", "banking_support", "food_security", "domestic_recovery", "welfare_policy", "liquidity_support"], "mundane_economic_indication": "Major shift from trade/information uncertainty to domestic economic protection, food security, banking support, and public welfare."}, {"planet": "Mercury", "event_type": "NAKSHATRA_INGRESS", "datetime_local": "2026-06-02 00:41", "longitude_sidereal": 66.66688, "sign": "Gemini", "nakshatra": "Ardra", "pada": 1, "previous_sign": "Gemini", "previous_nakshatra": "Mrigashirsha", "previous_pada": 4, "motion": "direct", "speed": 1.67066752, "dignity": null, "economic_weight": "high", "interpretation_tags": ["market_volatility", "media_shock", "trade_disruption", "cyber_noise", "policy_confusion"], "mundane_economic_indication": "Trade, markets, data, media, and currencies enter a stormy phase. This can create volatility around Jupiter's stabilizing Cancer ingress."}, {"planet": "Mars", "event_type": "PADA_INGRESS", "datetime_local": "2026-06-02 12:47", "longitude_sidereal": 16.666995, "sign": "Aries", "nakshatra": "Bharani", "pada": 2, "previous_sign": "Aries", "previous_nakshatra": "Bharani", "previous_pada": 1, "motion": "direct", "speed": 0.73968051, "dignity": "Own sign / Mooltrikona", "economic_weight": "high", "interpretation_tags": ["pressure", "military_activation", "tax_or_regulatory_squeeze", "industrial_stress", "supply_chain_pressure"], "mundane_economic_indication": "Mars in Bharani intensifies pressure, enforcement, military urgency, taxation/regulatory burden, and stress on labor or industrial systems."}, {"planet": "Mars", "event_type": "PADA_INGRESS", "datetime_local": "2026-06-07 01:15", "longitude_sidereal": 20.000286, "sign": "Aries", "nakshatra": "Bharani", "pada": 3, "previous_sign": "Aries", "previous_nakshatra": "Bharani", "previous_pada": 2, "motion": "direct", "speed": 0.73557892, "dignity": "Own sign / Mooltrikona", "economic_weight": "high", "interpretation_tags": ["escalation", "coercive_policy", "supply_pressure", "resource_stress", "public_anger"], "mundane_economic_indication": "Mars moves deeper into Bharani, increasing the chance that economic recovery attempts face pressure from conflict, enforcement, inflation anger, or hard state action."}, {"planet": "Sun", "event_type": "NAKSHATRA_INGRESS", "datetime_local": "2026-06-08 08:03", "longitude_sidereal": 53.333783, "sign": "Taurus", "nakshatra": "Mrigashirsha", "pada": 1, "previous_sign": "Taurus", "previous_nakshatra": "Rohini", "previous_pada": 4, "motion": "direct", "speed": 0.95668716, "dignity": "Enemy sign", "economic_weight": "medium", "interpretation_tags": ["trade_search", "commodity_movement", "policy_uncertainty", "food_to_trade_shift"], "mundane_economic_indication": "Government focus shifts from Rohini's food/commodity stability themes toward Mrigashirsha's searching, trade rerouting, and policy exploration."}], "dashboard_config": {"remove_labels": ["pending", "if applicable", "approximate until ephemeris data is provided", "framework based"], "use_labels_instead": ["complete_interpretive_model", "locked_analysis", "final_phase_label", "final_sector_conclusion", "final_eclipse_nakshatra"], "recommended_cards": [{"card_id": "final_verdict", "title": "Final Mundane Economic Verdict", "type": "summary_card", "data_source": "final_mundane_economic_verdict"}, {"card_id": "phase_timeline", "title": "June-October Phase Timeline", "type": "timeline", "data_source": "phase_labels"}, {"card_id": "monthly_heatmap", "title": "Month-wise Economic Heatmap", "type": "heatmap", "data_source": "monthly_synthesis.scores"}, {"card_id": "jupiter_backbone", "title": "Jupiter Recovery Backbone", "type": "planet_focus_panel", "data_source": "jupiter_backbone"}, {"card_id": "mars_trigger_timeline", "title": "Mars Trigger Timeline", "type": "trigger_timeline", "data_source": "mars_trigger_timeline"}, {"card_id": "saturn_pressure", "title": "Saturn Structural Pressure", "type": "aspect_panel", "data_source": "saturn_structural_pressure"}, {"card_id": "eclipse_panel", "title": "Locked Eclipse Nakshatras", "type": "eclipse_panel", "data_source": "eclipse_analysis"}, {"card_id": "rahu_ketu_axis", "title": "Rahu-Ketu Authority vs Network Axis", "type": "axis_panel", "data_source": "rahu_ketu_axis"}, {"card_id": "sector_conclusions", "title": "Sector Conclusions", "type": "sector_grid", "data_source": "sector_analysis"}, {"card_id": "risk_windows", "title": "Risk Windows", "type": "risk_timeline", "data_source": "risk_windows"}, {"card_id": "angular_yogas", "title": "Angular Patterns and Yogas", "type": "pattern_list", "data_source": "angular_patterns_and_yogas"}, {"card_id": "nakshatra_engine", "title": "Nakshatra Indication Engine", "type": "reference_table", "data_source": "nakshatra_indications"}, {"card_id": "trigger_logic", "title": "Planetary Trigger Logic", "type": "rule_engine_view", "data_source": "planetary_trigger_logic"}], "dashboard_ready_event_template": {"event_id": "auto_generated_string", "planet": "string", "event_type": "SIGN_INGRESS | NAKSHATRA_INGRESS | PADA_INGRESS | RETROGRADE | DIRECT | COMBUSTION | ECLIPSE | ANGULAR_PATTERN", "datetime_local": "YYYY-MM-DD HH:mm", "month": "YYYY-MM", "sign": "string", "nakshatra": "string", "pada": "number | null", "economic_weight": "low | medium | high | extreme", "primary_tags": [], "scores": {"economic_impact_score": 0, "volatility_score": 0, "recovery_score": 0, "inflation_score": 0, "war_energy_score": 0, "technology_cyber_score": 0, "food_commodity_score": 0, "currency_trade_score": 0, "leadership_policy_score": 0, "public_sentiment_score": 0}, "affected_sectors": [], "dashboard_summary": "string", "full_interpretation": "string", "confidence": "high", "data_status": "locked_analysis"}, "data_sources_added": ["kpi_summary", "phase_labels", "monthly_synthesis", "sector_analysis", "risk_windows", "scoring_model", "planetary_trigger_logic", "normalized_timeline_events", "dashboard_ui_config"], "recommended_primary_dashboard_flow": ["kpi_summary", "phase_labels", "monthly_synthesis", "risk_windows", "sector_analysis", "normalized_timeline_events", "planetary_trigger_logic"]}, "kpi_summary": {"headline": "Protection cycle disturbed by shock cycles", "overall_bias": "protective_recovery_but_not_stable_bull_market", "period": {"start": "2026-06-01", "end": "2026-10-31"}, "central_planet": "Jupiter", "best_support_window": "2026-06-18 to 2026-08-18", "highest_shock_window": "2026-08-12 to 2026-09-02", "hidden_financial_risk_window": "2026-08-18 to 2026-10-31", "policy_intervention_window": "2026-09-18 to 2026-10-17", "revision_window": "2026-10-03 to 2026-10-31", "top_support_drivers": ["Jupiter in Cancer", "Jupiter in Pushya", "Venus early Cancer/Libra support", "institutional rescue logic"], "top_risk_drivers": ["Mars in Ardra", "August eclipses", "Rahu Dhanishtha/Ketu Magha", "Jupiter Ashlesha hidden risk", "Saturn retrograde/deep debt", "Mercury/Venus retrogrades"], "most_sensitive_domains": ["food_security", "banking_liquidity", "oil_metals_resources", "currency_trade", "technology_cyber", "leadership_policy", "debt_sanctions_hidden_risk"]}, "phase_labels": [{"phase_id": "phase_01_recovery_ignition", "period": {"start": "2026-06-01", "end": "2026-06-18"}, "label": "Recovery ignition under volatility", "net_bias": "constructive_but_unsettled", "intensity": "medium_high", "primary_planets": ["Jupiter", "Mercury", "Mars"], "primary_transit_logic": ["Jupiter enters Cancer/Punarvasu 4", "Mercury enters Ardra", "Mars remains active in Bharani/Krittika pressure zones"], "dominant_domains": ["banking_support", "food_security", "market_volatility", "policy_messaging", "industrial_pressure"], "scores": {"economic_impact_score": 72, "volatility_score": 64, "recovery_score": 70, "inflation_score": 58, "war_energy_score": 62, "technology_cyber_score": 55, "food_commodity_score": 72, "currency_trade_score": 60, "leadership_policy_score": 62, "public_sentiment_score": 58, "structural_drag_score": 55, "hidden_risk_score": 48}, "dashboard_summary": "The global economy begins shifting toward protection and rescue, but the opening phase is noisy because trade, media, currency, and Mars-led pressure remain active.", "content_angle": "Recovery begins, but markets may not trust it immediately."}, {"phase_id": "phase_02_maximum_protection", "period": {"start": "2026-06-18", "end": "2026-08-18"}, "label": "Strongest protection phase", "net_bias": "supportive_recovery_with_structural_drag", "intensity": "high", "primary_planets": ["Jupiter", "Saturn", "Mars", "Mercury"], "primary_transit_logic": ["Jupiter in Pushya", "Saturn in Revati with retrograde pressure from 2026-07-26", "Mars moves across Krittika/Rohini/Mrigashirsha before entering Gemini"], "dominant_domains": ["central_bank_support", "welfare", "food_policy", "banking_liquidity", "logistics", "commodities"], "scores": {"economic_impact_score": 82, "volatility_score": 60, "recovery_score": 84, "inflation_score": 64, "war_energy_score": 66, "technology_cyber_score": 58, "food_commodity_score": 86, "currency_trade_score": 62, "leadership_policy_score": 64, "public_sentiment_score": 70, "structural_drag_score": 68, "hidden_risk_score": 55}, "dashboard_summary": "This is the strongest economic support period. Food security, banking liquidity, subsidies, welfare and institutional rescue receive the clearest backing, though Saturn keeps the recovery delayed and burdened.", "content_angle": "Best window for policy support, food security and liquidity protection."}, {"phase_id": "phase_03_eclipse_shock_window", "period": {"start": "2026-08-12", "end": "2026-09-02"}, "label": "Eclipse and Mars shock window", "net_bias": "high_risk_shock_cycle", "intensity": "extreme", "primary_planets": ["Mars", "Rahu", "Ketu", "Sun", "Moon", "Jupiter"], "primary_transit_logic": ["Solar eclipse in Cancer/Ashlesha", "Mars in Ardra from 2026-08-12", "Lunar eclipse across Aquarius-Leo on 2026-08-28", "Rahu in Dhanishtha and Ketu in Magha"], "dominant_domains": ["hidden_debt", "banking_confidence", "oil_metals", "technology_cyber", "leadership_legitimacy", "market_sentiment"], "scores": {"economic_impact_score": 95, "volatility_score": 96, "recovery_score": 42, "inflation_score": 78, "war_energy_score": 88, "technology_cyber_score": 92, "food_commodity_score": 82, "currency_trade_score": 86, "leadership_policy_score": 94, "public_sentiment_score": 95, "structural_drag_score": 82, "hidden_risk_score": 96}, "dashboard_summary": "This is the highest-risk phase. Hidden financial/control themes, resource pressure, public anxiety, cyber/tech systems and leadership legitimacy are all activated together.", "content_angle": "The recovery meets its strongest stress test."}, {"phase_id": "phase_04_hidden_financial_risk", "period": {"start": "2026-08-18", "end": "2026-10-31"}, "label": "Hidden financial risk and rescue phase", "net_bias": "protective_but_financially_sensitive", "intensity": "high", "primary_planets": ["Jupiter", "Mars", "Mercury", "Venus", "Saturn"], "primary_transit_logic": ["Jupiter in Ashlesha", "Mars moves from Gemini to Cancer", "Mercury revisits Cancer/Ashlesha then Libra", "Venus improves in Libra but retrogrades from 2026-10-03", "Saturn enters Uttara Bhadrapada 4 on 2026-10-09"], "dominant_domains": ["hidden_debt", "currency_traps", "sanctions", "liquidity", "toxic_assets", "trade_revision", "diplomacy_revision"], "scores": {"economic_impact_score": 84, "volatility_score": 82, "recovery_score": 58, "inflation_score": 70, "war_energy_score": 76, "technology_cyber_score": 78, "food_commodity_score": 80, "currency_trade_score": 88, "leadership_policy_score": 82, "public_sentiment_score": 76, "structural_drag_score": 84, "hidden_risk_score": 94}, "dashboard_summary": "After the eclipse shock, the deeper issue becomes hidden financial pressure. Rescue attempts continue, but debt, liquidity traps, sanctions, currency manipulation and covert financial stress become more visible.", "content_angle": "Protection continues, but hidden risk becomes the main story."}, {"phase_id": "phase_05_policy_intervention", "period": {"start": "2026-09-18", "end": "2026-10-17"}, "label": "Policy intervention and emergency protection", "net_bias": "state_intervention_under_pressure", "intensity": "high", "primary_planets": ["Mars", "Jupiter"], "primary_transit_logic": ["Mars enters Cancer and joins Jupiter by sign", "Guru-Mangal type mundane combination by sign", "Mars is debilitated while Jupiter is protective"], "dominant_domains": ["emergency_policy", "food_security", "banking_support", "public_welfare", "homeland_protection", "domestic_systems"], "scores": {"economic_impact_score": 86, "volatility_score": 78, "recovery_score": 66, "inflation_score": 72, "war_energy_score": 82, "technology_cyber_score": 74, "food_commodity_score": 90, "currency_trade_score": 76, "leadership_policy_score": 86, "public_sentiment_score": 72, "structural_drag_score": 78, "hidden_risk_score": 86}, "dashboard_summary": "Governments or institutions may act more aggressively to protect domestic systems, food, banks, welfare and public security. This is interventionist rather than naturally bullish.", "content_angle": "Emergency protection replaces normal growth optimism."}, {"phase_id": "phase_06_revision_window", "period": {"start": "2026-10-03", "end": "2026-10-31"}, "label": "Currency, diplomacy and agreement revision window", "net_bias": "revisionary_and_sensitive", "intensity": "medium_high", "primary_planets": ["Venus", "Mercury", "Saturn", "Jupiter"], "primary_transit_logic": ["Venus retrograde begins on 2026-10-03", "Mercury retrograde in Libra/Vishakha begins 2026-10-24", "Saturn enters Uttara Bhadrapada 4", "Jupiter nears Leo/Magha shift"], "dominant_domains": ["currency_revision", "trade_agreements", "diplomacy", "luxury_consumption", "metals_real_estate", "legal_settlements"], "scores": {"economic_impact_score": 76, "volatility_score": 80, "recovery_score": 50, "inflation_score": 65, "war_energy_score": 64, "technology_cyber_score": 62, "food_commodity_score": 70, "currency_trade_score": 92, "leadership_policy_score": 82, "public_sentiment_score": 70, "structural_drag_score": 88, "hidden_risk_score": 90}, "dashboard_summary": "Currencies, diplomacy, alliances, trade balance, contracts, luxury markets, metals, construction and agreements may require revision or renegotiation.", "content_angle": "Late October favors review, not blind expansion."}], "monthly_synthesis": {"score_scale": "0_to_100_higher_means_stronger_theme", "months": [{"month": "2026-06", "label": "Protection cycle begins", "net_bias": "recovery_ignition_under_volatility", "scores": {"economic_impact_score": 74, "volatility_score": 62, "recovery_score": 72, "inflation_score": 60, "war_energy_score": 64, "technology_cyber_score": 56, "food_commodity_score": 76, "currency_trade_score": 64, "leadership_policy_score": 64, "public_sentiment_score": 62, "structural_drag_score": 58, "hidden_risk_score": 52}, "dominant_triggers": ["Jupiter enters Cancer", "Mercury enters Ardra then Punarvasu/Cancer", "Mars Bharani/Krittika pressure", "Venus supports Cancer themes"], "dashboard_summary": "June begins the shift from trade uncertainty to protective economics, but volatility remains because Mercury and Mars disturb the opening."}, {"month": "2026-07", "label": "Protection under structural drag", "net_bias": "supportive_but_delayed", "scores": {"economic_impact_score": 80, "volatility_score": 58, "recovery_score": 82, "inflation_score": 65, "war_energy_score": 62, "technology_cyber_score": 58, "food_commodity_score": 84, "currency_trade_score": 60, "leadership_policy_score": 65, "public_sentiment_score": 72, "structural_drag_score": 72, "hidden_risk_score": 58}, "dominant_triggers": ["Jupiter in Pushya", "Saturn retrograde begins 2026-07-26", "Mars through Rohini/Mrigashirsha", "Venus luxury/prestige then agreements"], "dashboard_summary": "July is supportive for stabilization, but Saturn retrograde begins to expose old debt, logistics, and institutional bottlenecks."}, {"month": "2026-08", "label": "Eclipse shock and hidden-risk transition", "net_bias": "highest_risk_month", "scores": {"economic_impact_score": 96, "volatility_score": 96, "recovery_score": 42, "inflation_score": 78, "war_energy_score": 90, "technology_cyber_score": 94, "food_commodity_score": 86, "currency_trade_score": 88, "leadership_policy_score": 96, "public_sentiment_score": 96, "structural_drag_score": 86, "hidden_risk_score": 98}, "dominant_triggers": ["Solar eclipse in Cancer/Ashlesha", "Mars enters Ardra", "Jupiter enters Ashlesha", "Lunar eclipse Aquarius-Leo", "Rahu in Dhanishtha/Ketu in Magha"], "dashboard_summary": "August is the most sensitive month. It combines hidden financial pressure, resource risk, cyber/public anxiety, and leadership legitimacy stress."}, {"month": "2026-09", "label": "Repair plus emergency intervention", "net_bias": "rebuilding_under_pressure", "scores": {"economic_impact_score": 84, "volatility_score": 76, "recovery_score": 66, "inflation_score": 72, "war_energy_score": 80, "technology_cyber_score": 76, "food_commodity_score": 88, "currency_trade_score": 78, "leadership_policy_score": 84, "public_sentiment_score": 74, "structural_drag_score": 78, "hidden_risk_score": 88}, "dominant_triggers": ["Mars Punarvasu/Pushya then Cancer", "Venus enters Libra", "Jupiter in Ashlesha", "policy intervention window begins 2026-09-18"], "dashboard_summary": "September attempts repair after August, but Mars joining Cancer turns protection into interventionist emergency economics."}, {"month": "2026-10", "label": "Revision, hidden debt and diplomacy review", "net_bias": "revisionary_sensitive", "scores": {"economic_impact_score": 78, "volatility_score": 82, "recovery_score": 52, "inflation_score": 68, "war_energy_score": 66, "technology_cyber_score": 66, "food_commodity_score": 76, "currency_trade_score": 94, "leadership_policy_score": 84, "public_sentiment_score": 72, "structural_drag_score": 90, "hidden_risk_score": 92}, "dominant_triggers": ["Venus retrograde from 2026-10-03", "Saturn Uttara Bhadrapada 4 from 2026-10-09", "Mars Ashlesha from 2026-10-17", "Mercury retrograde from 2026-10-24"], "dashboard_summary": "October is dominated by revision: currencies, diplomacy, agreements, hidden financial risk, debt structures, and policy messaging all need review."}], "heatmap_dimensions": ["economic_impact_score", "volatility_score", "recovery_score", "war_energy_score", "technology_cyber_score", "food_commodity_score", "currency_trade_score", "leadership_policy_score", "structural_drag_score", "hidden_risk_score"], "highest_risk_month": "2026-08", "strongest_support_month": "2026-07", "dashboard_note": "For heatmaps, use higher scores as stronger activation, not automatically positive or negative. Recovery score is constructive; volatility, hidden risk, war, and structural drag are caution scores."}, "sector_analysis": {"score_scale": "0_to_100_higher_means_stronger_activation", "sectors": [{"sector_id": "food_security", "label": "Food Security & Agriculture", "net_bias": "protected_but_sensitive", "support_score": 88, "risk_score": 76, "peak_support_window": "2026-06-18 to 2026-08-18", "peak_risk_window": "2026-08-12 to 2026-10-17", "primary_planets": ["Jupiter", "Saturn", "Mars"], "signals": ["Jupiter in Cancer/Pushya protects food and welfare", "Saturn pressures Taurus commodities and public comfort", "Mars activates Rohini and later Cancer"], "dashboard_summary": "Strong policy support is likely, but price pressure, logistics burden, and shock events can keep food security sensitive."}, {"sector_id": "banking_liquidity", "label": "Banking, Liquidity & Credit", "net_bias": "rescued_but_exposed", "support_score": 86, "risk_score": 88, "peak_support_window": "2026-06-18 to 2026-08-18", "peak_risk_window": "2026-08-18 to 2026-10-31", "primary_planets": ["Jupiter", "Mercury", "Saturn"], "signals": ["Jupiter in Cancer supports banks and liquidity", "Ashlesha exposes hidden debt and toxic assets", "Mercury retrogrades complicate communication and contracts"], "dashboard_summary": "Banks and liquidity receive protection, but hidden debt and opaque financial pressure become more important after mid-August."}, {"sector_id": "oil_metals_resources", "label": "Oil, Metals & Resources", "net_bias": "highly_sensitive", "support_score": 54, "risk_score": 92, "peak_support_window": "limited", "peak_risk_window": "2026-08-01 to 2026-09-02", "primary_planets": ["Mars", "Rahu", "Saturn"], "signals": ["Rahu enters Dhanishtha themes", "Mars in Ardra shock window", "Krittika/Mars themes indicate fire, weapons and supply cuts"], "dashboard_summary": "Oil, metals, mining and resource wealth are among the most shock-sensitive sectors, especially around August."}, {"sector_id": "currency_trade", "label": "Currency, Trade & Agreements", "net_bias": "volatile_revisionary", "support_score": 66, "risk_score": 90, "peak_support_window": "2026-09-02 to 2026-10-03", "peak_risk_window": "2026-10-03 to 2026-10-31", "primary_planets": ["Mercury", "Venus", "Rahu"], "signals": ["Mercury controls trade/currency messaging", "Venus improves in Libra then retrogrades", "Rahu distorts Gemini/market narratives"], "dashboard_summary": "Trade and currency themes are unstable, with temporary improvement in September and strong revisionary pressure in October."}, {"sector_id": "technology_cyber", "label": "Technology, AI, Cyber & Networks", "net_bias": "growth_with_instability", "support_score": 78, "risk_score": 92, "peak_support_window": "2026-06-01 to 2026-08-01", "peak_risk_window": "2026-08-12 to 2026-09-02", "primary_planets": ["Rahu", "Jupiter", "Mercury", "Moon"], "signals": ["Rahu in Aquarius/Shatabhisha supports tech expansion and risk", "Jupiter aspects Rahu themes in early framework", "Lunar eclipse activates Shatabhisha public anxiety"], "dashboard_summary": "Technology and cyber systems remain powerful but unstable; AI/tech narratives can expand while cyber, surveillance and public anxiety risks rise."}, {"sector_id": "leadership_policy", "label": "Governments, Leadership & Policy", "net_bias": "protective_but_legitimacy_stressed", "support_score": 74, "risk_score": 94, "peak_support_window": "2026-09-18 to 2026-10-17", "peak_risk_window": "2026-08-12 to 2026-09-02", "primary_planets": ["Sun", "Ketu", "Mars", "Jupiter"], "signals": ["Ketu in Magha weakens old authority", "Eclipse season hits leadership legitimacy", "Mars/Jupiter in Cancer supports emergency policy"], "dashboard_summary": "Policy intervention is strong, but leadership legitimacy and old authority structures remain under stress."}, {"sector_id": "debt_sanctions_hidden_risk", "label": "Debt, Sanctions & Hidden Financial Risk", "net_bias": "high_risk_after_mid_august", "support_score": 50, "risk_score": 96, "peak_support_window": "none_clear", "peak_risk_window": "2026-08-18 to 2026-10-31", "primary_planets": ["Jupiter", "Saturn", "Rahu", "Ketu"], "signals": ["Jupiter in Ashlesha exposes hidden debt", "Saturn enters deeper liquidity/debt themes", "Rahu/Ketu activate sanctions, resources and authority weakness"], "dashboard_summary": "This is the deepest caution sector of the model, especially after Jupiter enters Ashlesha."}, {"sector_id": "consumer_luxury", "label": "Consumption, Luxury & Retail", "net_bias": "support_then_revision", "support_score": 72, "risk_score": 68, "peak_support_window": "2026-06-08 to 2026-07-28", "peak_risk_window": "2026-08-01 to 2026-10-31", "primary_planets": ["Venus", "Moon", "Saturn"], "signals": ["Venus supports Cancer/Leo consumption early", "Venus in Virgo weakens comfort spending", "Venus retrograde revises consumption and luxury demand"], "dashboard_summary": "Consumption receives early support, weakens in August, improves in September, and turns revisionary in October."}, {"sector_id": "shipping_logistics_labor", "label": "Shipping, Logistics & Labor", "net_bias": "structurally_burdened", "support_score": 48, "risk_score": 86, "peak_support_window": "limited", "peak_risk_window": "2026-07-26 to 2026-10-09", "primary_planets": ["Saturn", "Mars", "Mercury"], "signals": ["Saturn in Revati slows transport and supply completion", "Saturn retrograde revives old bottlenecks", "Mars/Mercury pressure logistics and services"], "dashboard_summary": "Logistics, shipping, transport, labor and service sectors face persistent drag and delay."}], "sector_rankings": {"highest_support": ["food_security", "banking_liquidity", "technology_cyber"], "highest_risk": ["debt_sanctions_hidden_risk", "leadership_policy", "oil_metals_resources", "technology_cyber", "currency_trade"], "most_revisionary": ["currency_trade", "consumer_luxury", "debt_sanctions_hidden_risk"]}}, "risk_windows": [{"risk_id": "rw_01_opening_volatility", "period": {"start": "2026-06-01", "end": "2026-06-18"}, "risk_level": "medium_high", "risk_score": 64, "risk_type": "market_policy_noise", "trigger_stack": ["Jupiter Cancer ingress", "Mercury Ardra", "Mars Bharani/Krittika"], "affected_domains": ["trade", "currency", "policy_messaging", "industrial_systems", "food_security"], "watch_for": ["confusing official communication", "volatile market interpretation", "pressure on supply chains", "inflation/public anger narratives"], "dashboard_summary": "Recovery begins but confidence may remain unstable."}, {"risk_id": "rw_02_saturn_retrograde_drag", "period": {"start": "2026-07-26", "end": "2026-08-20"}, "risk_level": "high", "risk_score": 76, "risk_type": "structural_delay_and_debt", "trigger_stack": ["Saturn retrograde begins", "Saturn in Revati", "Jupiter Pushya protection"], "affected_domains": ["debt", "shipping", "fuel_movement", "labor", "logistics", "food_prices"], "watch_for": ["old debt resurfacing", "transport bottlenecks", "delayed relief", "institutional backlog"], "dashboard_summary": "Saturn retrograde makes the support phase slower and more burdened."}, {"risk_id": "rw_03_eclipse_shock", "period": {"start": "2026-08-12", "end": "2026-09-02"}, "risk_level": "extreme", "risk_score": 96, "risk_type": "eclipse_mars_node_shock", "trigger_stack": ["Solar eclipse in Ashlesha", "Mars in Ardra", "Lunar eclipse Shatabhisha/Magha", "Rahu Dhanishtha", "Ketu Magha"], "affected_domains": ["banking_confidence", "hidden_debt", "oil_metals", "cyber_systems", "technology", "leadership_legitimacy", "market_sentiment"], "watch_for": ["liquidity anxiety", "resource shocks", "cyber/tech volatility", "leadership credibility events", "panic sentiment", "sanctions or covert pressure"], "dashboard_summary": "The primary shock window of the whole model."}, {"risk_id": "rw_04_hidden_financial_risk", "period": {"start": "2026-08-18", "end": "2026-10-31"}, "risk_level": "high", "risk_score": 90, "risk_type": "hidden_financial_pressure", "trigger_stack": ["Jupiter in Ashlesha", "post-eclipse digestion", "Mars moves toward Cancer/Ashlesha", "Mercury/Venus revision cycles"], "affected_domains": ["hidden_debt", "toxic_assets", "sanctions", "currency_traps", "banking_liquidity", "secret_deals"], "watch_for": ["opaque policy support", "hidden losses", "liquidity traps", "banking/currency stress", "cartel or manipulation narratives"], "dashboard_summary": "Hidden financial pressure becomes the dominant risk after mid-August."}, {"risk_id": "rw_05_policy_intervention", "period": {"start": "2026-09-18", "end": "2026-10-17"}, "risk_level": "high", "risk_score": 84, "risk_type": "emergency_policy_action", "trigger_stack": ["Mars enters Cancer", "Mars joins Jupiter by sign", "Jupiter in Ashlesha"], "affected_domains": ["food_security", "banks", "welfare", "domestic_protection", "homeland_security", "state_intervention"], "watch_for": ["emergency support measures", "defensive policy announcements", "intervention in food/banking systems", "aggressive protectionism"], "dashboard_summary": "Policy protection intensifies but may come from pressure, not ease."}, {"risk_id": "rw_06_revision_window", "period": {"start": "2026-10-03", "end": "2026-10-31"}, "risk_level": "medium_high", "risk_score": 82, "risk_type": "currency_trade_diplomacy_revision", "trigger_stack": ["Venus retrograde", "Mercury retrograde in Libra/Vishakha", "Saturn Uttara Bhadrapada", "Jupiter nearing Leo/Magha"], "affected_domains": ["currencies", "trade_agreements", "diplomacy", "luxury", "metals", "real_estate", "contracts"], "watch_for": ["renegotiations", "currency swings", "agreement revisions", "diplomatic recalibration", "luxury/consumer demand reversal"], "dashboard_summary": "Review and renegotiation dominate the late period."}], "scoring_model": {"version": "dashboard_scoring_v1", "score_scale": {"min": 0, "max": 100, "interpretation": "Higher means stronger activation of that dashboard dimension. Constructive vs caution depends on the dimension."}, "weight_map": {"low": 25, "medium": 50, "medium_high": 65, "high": 75, "extreme": 95}, "dimension_definitions": {"economic_impact_score": "Overall strength of economic relevance.", "volatility_score": "Likelihood of sharp movement, uncertainty, shock or instability.", "recovery_score": "Strength of stabilizing, supportive, protective or growth-restoring signals.", "inflation_score": "Pressure on prices, commodities, food, fuel, supply and scarcity.", "war_energy_score": "Conflict, military, fire, accident, sanctions, enforcement or aggressive policy signature.", "technology_cyber_score": "Activation of tech, AI, cyber, aviation, networks, surveillance and data-system themes.", "food_commodity_score": "Activation of food, agriculture, commodities, stored wealth and resource pressure.", "currency_trade_score": "Activation of trade, commerce, currencies, contracts, logistics and agreements.", "leadership_policy_score": "Activation of governments, heads of state, fiscal policy, leadership legitimacy and authority.", "public_sentiment_score": "Activation of public mood, mass anxiety, market psychology and consumer confidence.", "structural_drag_score": "Debt, delay, recessionary burden, logistics drag, austerity, labor pressure and institutional bottleneck.", "hidden_risk_score": "Hidden debt, toxic assets, manipulation, secrecy, sanctions, covert pressure and liquidity traps."}, "score_bands": [{"range": "0-24", "label": "low", "dashboard_tone": "background"}, {"range": "25-49", "label": "moderate", "dashboard_tone": "watch"}, {"range": "50-69", "label": "elevated", "dashboard_tone": "active"}, {"range": "70-84", "label": "high", "dashboard_tone": "priority"}, {"range": "85-100", "label": "extreme", "dashboard_tone": "critical"}], "aggregation_logic": {"monthly_score": "Average the scores of all phase/event windows overlapping that month, with eclipse and extreme-weight events capped at minimum 90 for volatility and hidden risk.", "sector_score": "Combine planet-role relevance, nakshatra relevance, event weight, and overlap with risk/support windows.", "risk_window_score": "Use highest trigger weight plus overlap bonus for eclipse + Mars + node + retrograde combinations."}, "overlap_bonuses": [{"condition": "Mars shock phase overlaps eclipse", "bonus": 15, "applies_to": ["volatility_score", "war_energy_score", "public_sentiment_score"]}, {"condition": "Jupiter Pushya active", "bonus": 15, "applies_to": ["recovery_score", "food_commodity_score", "banking/liquidity implied"]}, {"condition": "Jupiter Ashlesha active", "bonus": 20, "applies_to": ["hidden_risk_score", "currency_trade_score"]}, {"condition": "Mercury retrograde active", "bonus": 12, "applies_to": ["currency_trade_score", "volatility_score"]}, {"condition": "Venus retrograde active", "bonus": 12, "applies_to": ["currency_trade_score", "public_sentiment_score"]}, {"condition": "Saturn retrograde or Uttara Bhadrapada active", "bonus": 15, "applies_to": ["structural_drag_score", "hidden_risk_score"]}]}, "planetary_trigger_logic": {"version": "planetary_trigger_logic_v1", "rules": [{"rule_id": "jupiter_cancer_support", "if": ["Jupiter in Cancer"], "then": ["increase recovery_score", "increase food_commodity_score", "increase leadership_policy_score for welfare/state protection", "increase banking/liquidity interpretation"], "dashboard_use": "base protective layer"}, {"rule_id": "jupiter_pushya_max_support", "if": ["Jupiter in Pushya"], "then": ["mark maximum_supportive_phase", "boost recovery_score and food_commodity_score", "tag central_bank_support, welfare, food_policy"], "dashboard_use": "support window highlighting"}, {"rule_id": "jupiter_ashlesha_hidden_risk", "if": ["Jupiter in Ashlesha"], "then": ["boost hidden_risk_score", "tag hidden_debt, sanctions, toxic_assets, liquidity_traps"], "dashboard_use": "hidden risk heatmap"}, {"rule_id": "mars_ardra_shock", "if": ["Mars in Ardra"], "then": ["boost volatility_score", "boost war_energy_score", "tag cyber_conflict, accidents, explosions, war_news, media_panic"], "dashboard_use": "shock alert"}, {"rule_id": "mars_krittika_fire_supply", "if": ["Mars in Krittika"], "then": ["tag fire, weapons, energy_shocks, tariffs, supply_cutoff", "increase inflation_score and war_energy_score"], "dashboard_use": "energy/resource alert"}, {"rule_id": "saturn_revati_logistics_drag", "if": ["Saturn in Revati"], "then": ["boost structural_drag_score", "tag shipping, logistics, fuel_movement, migration, supply_completion_delay"], "dashboard_use": "logistics risk panel"}, {"rule_id": "saturn_retrograde_debt_delay", "if": ["Saturn retrograde"], "then": ["increase structural_drag_score", "tag old_debt, unresolved_bottlenecks, delayed_relief"], "dashboard_use": "structural pressure alert"}, {"rule_id": "rahu_aquarius_tech_instability", "if": ["Rahu in Aquarius or Shatabhisha/Dhanishtha"], "then": ["boost technology_cyber_score", "tag network_anxiety, cyber, AI, surveillance, aviation, resources if Dhanishtha"], "dashboard_use": "tech/cyber/resource dashboard layer"}, {"rule_id": "ketu_magha_authority_cut", "if": ["Ketu in Leo/Magha"], "then": ["boost leadership_policy_score as risk", "tag delegitimization, rulers, dynasties, sovereign_confidence"], "dashboard_use": "leadership risk panel"}, {"rule_id": "mercury_retrograde_trade_revision", "if": ["Mercury retrograde"], "then": ["boost currency_trade_score and volatility_score", "tag contract_revision, policy_reversal, messaging_confusion"], "dashboard_use": "trade/currency alert"}, {"rule_id": "venus_retrograde_consumption_currency_revision", "if": ["Venus retrograde"], "then": ["tag consumption_revision, diplomacy_review, currency_balance, luxury_markets", "boost currency_trade_score and public_sentiment_score"], "dashboard_use": "consumption/diplomacy panel"}, {"rule_id": "eclipse_extreme_override", "if": ["Solar or lunar eclipse event active"], "then": ["minimum economic_impact_score 90", "minimum volatility_score 90", "boost public_sentiment_score, leadership_policy_score, hidden_risk_score as relevant"], "dashboard_use": "critical event overlay"}, {"rule_id": "compound_shock_rule", "if": ["Eclipse overlaps Mars Ardra or Rahu/Ketu authority-network axis"], "then": ["set risk_level extreme", "tag compound_shock_window", "prioritize in dashboard timeline"], "dashboard_use": "risk window priority sorting"}], "event_priority_order": ["eclipse", "mars_shock", "jupiter_phase", "saturn_retrograde_or_deep_debt", "mercury_retrograde", "venus_retrograde", "rahu_ketu_axis", "ordinary_nakshatra_ingress"], "dashboard_evaluation_notes": "Apply rules deterministically from date overlap and event tags. Do not infer external real-world events inside the dashboard engine unless a separate news layer is added."}, "normalized_timeline_events": [{"event_id": "phase_01_recovery_ignition", "event_type": "PHASE_WINDOW", "planet": null, "title": "Recovery ignition under volatility", "datetime_local": null, "date_start": "2026-06-01", "date_end": "2026-06-18", "month": "2026-06", "economic_weight": "medium_high", "primary_tags": ["banking_support", "food_security", "market_volatility", "policy_messaging", "industrial_pressure"], "affected_sectors": ["banking_support", "food_security", "market_volatility", "policy_messaging", "industrial_pressure"], "scores": {"economic_impact_score": 72, "volatility_score": 64, "recovery_score": 70, "inflation_score": 58, "war_energy_score": 62, "technology_cyber_score": 55, "food_commodity_score": 72, "currency_trade_score": 60, "leadership_policy_score": 62, "public_sentiment_score": 58, "structural_drag_score": 55, "hidden_risk_score": 48}, "dashboard_summary": "The global economy begins shifting toward protection and rescue, but the opening phase is noisy because trade, media, currency, and Mars-led pressure remain active.", "full_interpretation": "Recovery begins, but markets may not trust it immediately.", "confidence": "high", "data_status": "locked_analysis"}, {"event_id": "phase_02_maximum_protection", "event_type": "PHASE_WINDOW", "planet": null, "title": "Strongest protection phase", "datetime_local": null, "date_start": "2026-06-18", "date_end": "2026-08-18", "month": "2026-06", "economic_weight": "high", "primary_tags": ["central_bank_support", "welfare", "food_policy", "banking_liquidity", "logistics", "commodities"], "affected_sectors": ["central_bank_support", "welfare", "food_policy", "banking_liquidity", "logistics", "commodities"], "scores": {"economic_impact_score": 82, "volatility_score": 60, "recovery_score": 84, "inflation_score": 64, "war_energy_score": 66, "technology_cyber_score": 58, "food_commodity_score": 86, "currency_trade_score": 62, "leadership_policy_score": 64, "public_sentiment_score": 70, "structural_drag_score": 68, "hidden_risk_score": 55}, "dashboard_summary": "This is the strongest economic support period. Food security, banking liquidity, subsidies, welfare and institutional rescue receive the clearest backing, though Saturn keeps the recovery delayed and burdened.", "full_interpretation": "Best window for policy support, food security and liquidity protection.", "confidence": "high", "data_status": "locked_analysis"}, {"event_id": "phase_03_eclipse_shock_window", "event_type": "PHASE_WINDOW", "planet": null, "title": "Eclipse and Mars shock window", "datetime_local": null, "date_start": "2026-08-12", "date_end": "2026-09-02", "month": "2026-08", "economic_weight": "extreme", "primary_tags": ["hidden_debt", "banking_confidence", "oil_metals", "technology_cyber", "leadership_legitimacy", "market_sentiment"], "affected_sectors": ["hidden_debt", "banking_confidence", "oil_metals", "technology_cyber", "leadership_legitimacy", "market_sentiment"], "scores": {"economic_impact_score": 95, "volatility_score": 96, "recovery_score": 42, "inflation_score": 78, "war_energy_score": 88, "technology_cyber_score": 92, "food_commodity_score": 82, "currency_trade_score": 86, "leadership_policy_score": 94, "public_sentiment_score": 95, "structural_drag_score": 82, "hidden_risk_score": 96}, "dashboard_summary": "This is the highest-risk phase. Hidden financial/control themes, resource pressure, public anxiety, cyber/tech systems and leadership legitimacy are all activated together.", "full_interpretation": "The recovery meets its strongest stress test.", "confidence": "high", "data_status": "locked_analysis"}, {"event_id": "phase_04_hidden_financial_risk", "event_type": "PHASE_WINDOW", "planet": null, "title": "Hidden financial risk and rescue phase", "datetime_local": null, "date_start": "2026-08-18", "date_end": "2026-10-31", "month": "2026-08", "economic_weight": "high", "primary_tags": ["hidden_debt", "currency_traps", "sanctions", "liquidity", "toxic_assets", "trade_revision", "diplomacy_revision"], "affected_sectors": ["hidden_debt", "currency_traps", "sanctions", "liquidity", "toxic_assets", "trade_revision", "diplomacy_revision"], "scores": {"economic_impact_score": 84, "volatility_score": 82, "recovery_score": 58, "inflation_score": 70, "war_energy_score": 76, "technology_cyber_score": 78, "food_commodity_score": 80, "currency_trade_score": 88, "leadership_policy_score": 82, "public_sentiment_score": 76, "structural_drag_score": 84, "hidden_risk_score": 94}, "dashboard_summary": "After the eclipse shock, the deeper issue becomes hidden financial pressure. Rescue attempts continue, but debt, liquidity traps, sanctions, currency manipulation and covert financial stress become more visible.", "full_interpretation": "Protection continues, but hidden risk becomes the main story.", "confidence": "high", "data_status": "locked_analysis"}, {"event_id": "phase_05_policy_intervention", "event_type": "PHASE_WINDOW", "planet": null, "title": "Policy intervention and emergency protection", "datetime_local": null, "date_start": "2026-09-18", "date_end": "2026-10-17", "month": "2026-09", "economic_weight": "high", "primary_tags": ["emergency_policy", "food_security", "banking_support", "public_welfare", "homeland_protection", "domestic_systems"], "affected_sectors": ["emergency_policy", "food_security", "banking_support", "public_welfare", "homeland_protection", "domestic_systems"], "scores": {"economic_impact_score": 86, "volatility_score": 78, "recovery_score": 66, "inflation_score": 72, "war_energy_score": 82, "technology_cyber_score": 74, "food_commodity_score": 90, "currency_trade_score": 76, "leadership_policy_score": 86, "public_sentiment_score": 72, "structural_drag_score": 78, "hidden_risk_score": 86}, "dashboard_summary": "Governments or institutions may act more aggressively to protect domestic systems, food, banks, welfare and public security. This is interventionist rather than naturally bullish.", "full_interpretation": "Emergency protection replaces normal growth optimism.", "confidence": "high", "data_status": "locked_analysis"}, {"event_id": "phase_06_revision_window", "event_type": "PHASE_WINDOW", "planet": null, "title": "Currency, diplomacy and agreement revision window", "datetime_local": null, "date_start": "2026-10-03", "date_end": "2026-10-31", "month": "2026-10", "economic_weight": "medium_high", "primary_tags": ["currency_revision", "trade_agreements", "diplomacy", "luxury_consumption", "metals_real_estate", "legal_settlements"], "affected_sectors": ["currency_revision", "trade_agreements", "diplomacy", "luxury_consumption", "metals_real_estate", "legal_settlements"], "scores": {"economic_impact_score": 76, "volatility_score": 80, "recovery_score": 50, "inflation_score": 65, "war_energy_score": 64, "technology_cyber_score": 62, "food_commodity_score": 70, "currency_trade_score": 92, "leadership_policy_score": 82, "public_sentiment_score": 70, "structural_drag_score": 88, "hidden_risk_score": 90}, "dashboard_summary": "Currencies, diplomacy, alliances, trade balance, contracts, luxury markets, metals, construction and agreements may require revision or renegotiation.", "full_interpretation": "Late October favors review, not blind expansion.", "confidence": "high", "data_status": "locked_analysis"}, {"event_id": "evt_2026_06_01_jupiter_cancer_ingress", "event_type": "SIGN_INGRESS", "planet": "Jupiter", "title": "Jupiter enters Cancer", "datetime_local": "2026-06-01 20:20", "date_start": "2026-06-01", "date_end": "2026-06-01", "month": "2026-06", "economic_weight": "extreme", "primary_tags": ["economic_protection", "banking_support", "food_security", "domestic_recovery", "welfare_policy"], "affected_sectors": ["food_security", "banking_liquidity", "leadership_policy"], "scores": {"economic_impact_score": 92, "volatility_score": 50, "recovery_score": 90, "inflation_score": 55, "war_energy_score": 40, "technology_cyber_score": 45, "food_commodity_score": 92, "currency_trade_score": 55, "leadership_policy_score": 82, "public_sentiment_score": 76, "structural_drag_score": 45, "hidden_risk_score": 45}, "dashboard_summary": "Major shift into protective economics: food, banks, welfare, reserves and liquidity support.", "full_interpretation": "Major shift into protective economics: food, banks, welfare, reserves and liquidity support.", "confidence": "high", "data_status": "locked_analysis"}, {"event_id": "evt_2026_06_18_jupiter_pushya", "event_type": "NAKSHATRA_INGRESS", "planet": "Jupiter", "title": "Jupiter in Pushya maximum support", "datetime_local": null, "date_start": "2026-06-18", "date_end": "2026-08-18", "month": "2026-06", "economic_weight": "extreme", "primary_tags": ["maximum_supportive_phase", "central_bank_support", "food_policy", "institutional_rescue"], "affected_sectors": ["food_security", "banking_liquidity"], "scores": {"economic_impact_score": 94, "volatility_score": 45, "recovery_score": 96, "inflation_score": 58, "war_energy_score": 35, "technology_cyber_score": 45, "food_commodity_score": 96, "currency_trade_score": 55, "leadership_policy_score": 84, "public_sentiment_score": 82, "structural_drag_score": 50, "hidden_risk_score": 40}, "dashboard_summary": "The strongest support window of the model.", "full_interpretation": "The strongest support window of the model.", "confidence": "high", "data_status": "locked_analysis"}, {"event_id": "evt_2026_08_12_solar_eclipse_ashlesha", "event_type": "ECLIPSE", "planet": "Sun/Moon", "title": "Total Solar Eclipse in Cancer/Ashlesha", "datetime_local": null, "date_start": "2026-08-12", "date_end": "2026-08-12", "month": "2026-08", "economic_weight": "extreme", "primary_tags": ["hidden_financial_pressure", "banking_psychology", "resource_shock", "leadership_stress"], "affected_sectors": ["banking_liquidity", "debt_sanctions_hidden_risk", "oil_metals_resources", "leadership_policy"], "scores": {"economic_impact_score": 98, "volatility_score": 96, "recovery_score": 35, "inflation_score": 82, "war_energy_score": 85, "technology_cyber_score": 80, "food_commodity_score": 88, "currency_trade_score": 90, "leadership_policy_score": 96, "public_sentiment_score": 96, "structural_drag_score": 86, "hidden_risk_score": 98}, "dashboard_summary": "Critical hidden financial/resource/leadership shock signature.", "full_interpretation": "Critical hidden financial/resource/leadership shock signature.", "confidence": "high", "data_status": "locked_analysis"}, {"event_id": "evt_2026_08_28_lunar_eclipse_shatabhisha", "event_type": "ECLIPSE", "planet": "Sun/Moon", "title": "Partial Lunar Eclipse: Moon Shatabhisha / Sun Magha", "datetime_local": null, "date_start": "2026-08-28", "date_end": "2026-08-28", "month": "2026-08", "economic_weight": "extreme", "primary_tags": ["public_network_anxiety", "cyber_systems", "leadership_legitimacy", "market_sentiment"], "affected_sectors": ["technology_cyber", "leadership_policy", "currency_trade"], "scores": {"economic_impact_score": 94, "volatility_score": 94, "recovery_score": 38, "inflation_score": 70, "war_energy_score": 78, "technology_cyber_score": 98, "food_commodity_score": 70, "currency_trade_score": 88, "leadership_policy_score": 96, "public_sentiment_score": 98, "structural_drag_score": 80, "hidden_risk_score": 90}, "dashboard_summary": "Public anxiety, technology/cyber systems and leadership legitimacy become highly sensitive.", "full_interpretation": "Public anxiety, technology/cyber systems and leadership legitimacy become highly sensitive.", "confidence": "high", "data_status": "locked_analysis"}, {"event_id": "evt_2026_08_18_jupiter_ashlesha", "event_type": "NAKSHATRA_INGRESS", "planet": "Jupiter", "title": "Jupiter enters Ashlesha hidden-risk phase", "datetime_local": null, "date_start": "2026-08-18", "date_end": "2026-10-31", "month": "2026-08", "economic_weight": "high", "primary_tags": ["hidden_debt", "sanctions", "toxic_assets", "currency_traps", "liquidity_pressure"], "affected_sectors": ["banking_liquidity", "debt_sanctions_hidden_risk", "currency_trade"], "scores": {"economic_impact_score": 88, "volatility_score": 80, "recovery_score": 55, "inflation_score": 70, "war_energy_score": 70, "technology_cyber_score": 72, "food_commodity_score": 82, "currency_trade_score": 90, "leadership_policy_score": 82, "public_sentiment_score": 76, "structural_drag_score": 82, "hidden_risk_score": 96}, "dashboard_summary": "Hidden financial risk becomes the primary economic story after mid-August.", "full_interpretation": "Hidden financial risk becomes the primary economic story after mid-August.", "confidence": "high", "data_status": "locked_analysis"}, {"event_id": "evt_2026_09_18_mars_cancer_jupiter", "event_type": "SIGN_INGRESS", "planet": "Mars/Jupiter", "title": "Mars joins Jupiter in Cancer by sign", "datetime_local": null, "date_start": "2026-09-18", "date_end": "2026-10-17", "month": "2026-09", "economic_weight": "high", "primary_tags": ["emergency_policy", "domestic_protection", "food_security", "banking_support"], "affected_sectors": ["food_security", "banking_liquidity", "leadership_policy"], "scores": {"economic_impact_score": 88, "volatility_score": 82, "recovery_score": 68, "inflation_score": 76, "war_energy_score": 84, "technology_cyber_score": 70, "food_commodity_score": 92, "currency_trade_score": 78, "leadership_policy_score": 88, "public_sentiment_score": 74, "structural_drag_score": 80, "hidden_risk_score": 88}, "dashboard_summary": "Emergency policy intervention around domestic protection, food, banks and welfare.", "full_interpretation": "Emergency policy intervention around domestic protection, food, banks and welfare.", "confidence": "high", "data_status": "locked_analysis"}, {"event_id": "evt_2026_10_03_venus_retrograde", "event_type": "RETROGRADE", "planet": "Venus", "title": "Venus retrograde revision window", "datetime_local": null, "date_start": "2026-10-03", "date_end": "2026-10-31", "month": "2026-10", "economic_weight": "high", "primary_tags": ["currency_revision", "diplomacy_review", "consumption_revision", "luxury_markets"], "affected_sectors": ["currency_trade", "consumer_luxury"], "scores": {"economic_impact_score": 76, "volatility_score": 78, "recovery_score": 45, "inflation_score": 62, "war_energy_score": 50, "technology_cyber_score": 50, "food_commodity_score": 58, "currency_trade_score": 94, "leadership_policy_score": 72, "public_sentiment_score": 78, "structural_drag_score": 70, "hidden_risk_score": 82}, "dashboard_summary": "Currencies, diplomacy, consumption and agreements move into review.", "full_interpretation": "Currencies, diplomacy, consumption and agreements move into review.", "confidence": "high", "data_status": "locked_analysis"}, {"event_id": "evt_2026_10_24_mercury_retrograde", "event_type": "RETROGRADE", "planet": "Mercury", "title": "Mercury retrograde in Libra/Vishakha", "datetime_local": null, "date_start": "2026-10-24", "date_end": "2026-10-31", "month": "2026-10", "economic_weight": "high", "primary_tags": ["trade_revision", "contract_revision", "policy_messaging_confusion", "legal_settlements"], "affected_sectors": ["currency_trade", "leadership_policy"], "scores": {"economic_impact_score": 78, "volatility_score": 84, "recovery_score": 42, "inflation_score": 60, "war_energy_score": 55, "technology_cyber_score": 58, "food_commodity_score": 55, "currency_trade_score": 96, "leadership_policy_score": 82, "public_sentiment_score": 76, "structural_drag_score": 76, "hidden_risk_score": 84}, "dashboard_summary": "Trade, treaties, currencies, diplomacy and legal agreements undergo revision.", "full_interpretation": "Trade, treaties, currencies, diplomacy and legal agreements undergo revision.", "confidence": "high", "data_status": "locked_analysis"}], "dashboard_ui_config": {"default_view": "executive_overview", "recommended_tabs": [{"tab_id": "overview", "label": "Overview", "components": ["kpi_cards", "phase_timeline", "risk_window_strip"]}, {"tab_id": "timeline", "label": "Timeline", "components": ["normalized_event_timeline", "planet_filter", "risk_filter"]}, {"tab_id": "monthly_heatmap", "label": "Monthly Heatmap", "components": ["monthly_synthesis_heatmap", "score_dimension_selector"]}, {"tab_id": "sectors", "label": "Sector Map", "components": ["sector_grid", "sector_ranking", "sector_detail_drawer"]}, {"tab_id": "eclipses", "label": "Eclipse Shock", "components": ["solar_eclipse_card", "lunar_eclipse_card", "compound_risk_explainer"]}, {"tab_id": "rules", "label": "Signal Logic", "components": ["planetary_trigger_logic_table", "scoring_model_reference"]}], "filters": {"date_range": {"min": "2026-06-01", "max": "2026-10-31"}, "planets": ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu", "Sun/Moon", "Mars/Jupiter"], "risk_levels": ["low", "medium", "medium_high", "high", "extreme"], "domains": ["food_security", "banking_liquidity", "oil_metals_resources", "currency_trade", "technology_cyber", "leadership_policy", "debt_sanctions_hidden_risk", "consumer_luxury", "shipping_logistics_labor"]}, "visual_encoding": {"support_dimensions": ["recovery_score", "food_commodity_score"], "caution_dimensions": ["volatility_score", "war_energy_score", "structural_drag_score", "hidden_risk_score"], "neutral_activation_dimensions": ["economic_impact_score", "currency_trade_score", "leadership_policy_score", "technology_cyber_score", "public_sentiment_score"], "recommended_chart_types": {"kpi_summary": "cards", "phase_labels": "horizontal_timeline", "monthly_synthesis": "heatmap", "sector_analysis": "radar_or_grid", "risk_windows": "gantt_or_timeline_bands", "normalized_timeline_events": "filterable_event_table", "planetary_trigger_logic": "rule_table"}}}}</script>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">VA</div>
+      <div>
+        <div class="brand-title">VedhicAstra</div>
+        <div class="brand-sub">Mundane Economics</div>
+      </div>
+    </div>
+
+    <div class="nav-title">Dashboard Sections</div>
+    <div class="nav-group" id="navGroup">
+      <button class="nav-btn active" data-tab="overview"><span>Overview</span><span class="nav-dot"></span></button>
+      <button class="nav-btn" data-tab="timeline"><span>Timeline</span><span class="nav-dot"></span></button>
+      <button class="nav-btn" data-tab="heatmap"><span>Monthly Heatmap</span><span class="nav-dot"></span></button>
+      <button class="nav-btn" data-tab="sectors"><span>Sector Map</span><span class="nav-dot"></span></button>
+      <button class="nav-btn" data-tab="eclipses"><span>Eclipse Shock</span><span class="nav-dot"></span></button>
+      <button class="nav-btn" data-tab="logic"><span>Signal Logic</span><span class="nav-dot"></span></button>
+    </div>
+
+    <div class="nav-title">Model Summary</div>
+    <div class="panel" style="padding:14px; box-shadow:none;">
+      <div class="small muted">Central Planet</div>
+      <div style="font-size:26px;font-weight:950;margin:5px 0;">♃ Jupiter</div>
+      <div class="small muted">Lahiri · Mean Nodes · June–October 2026</div>
+      <div class="divider"></div>
+      <div class="small"><span class="gold">Bias:</span> protective recovery, not stable bull market</div>
+    </div>
+  </aside>
+
+  <main class="content">
+    <section class="hero">
+      <span class="eyebrow">Vedic Mundane Global Economics · Dashboard v1</span>
+      <h1 id="heroTitle">Protection cycle disturbed by shock cycles</h1>
+      <p id="heroSummary"></p>
+      <div class="hero-meta" id="heroMeta"></div>
+    </section>
+
+    <div class="toolbar">
+      <div class="control-group">
+        <input id="searchBox" type="search" placeholder="Search sectors, events, planets, risk themes..." />
+        <select id="planetFilter"><option value="all">All planets</option></select>
+        <select id="riskFilter"><option value="all">All risk levels</option></select>
+        <select id="scoreDimension"></select>
+      </div>
+      <div class="control-group">
+        <button class="btn" id="resetBtn">Reset Filters</button>
+        <button class="btn" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <section id="overview" class="tab-section active">
+      <div class="grid kpi-grid" id="kpiGrid"></div>
+      <div class="grid two-col" style="margin-top:18px;">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Phase Risk-Recovery Trajectory</h2>
+              <div class="panel-sub">Six-phase economic storyline derived from the enriched JSON scoring layer.</div>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="phaseLineChart"></canvas></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Current Thesis Stack</h2>
+              <div class="panel-sub">Top support and disruption drivers powering the final verdict.</div>
+            </div>
+          </div>
+          <div id="driverStack"></div>
+        </div>
+      </div>
+
+      <div class="grid two-col" style="margin-top:18px;">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Economic Phases</h2>
+              <div class="panel-sub">Timeline cards with dominant domains and signal scores.</div>
+            </div>
+          </div>
+          <div class="timeline" id="phaseTimeline"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Risk Window Strip</h2>
+              <div class="panel-sub">High-leverage periods for market, policy, resource and hidden-finance risk.</div>
+            </div>
+          </div>
+          <div class="timeline" id="riskStrip"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="timeline" class="tab-section">
+      <div class="grid two-col">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Normalized Event Timeline</h2>
+              <div class="panel-sub">Filterable phase windows, risk windows, ingress/retrograde and eclipse events.</div>
+            </div>
+          </div>
+          <div class="timeline" id="eventTimeline"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Selected Event Radar</h2>
+              <div class="panel-sub">Click any timeline event to inspect its score signature.</div>
+            </div>
+          </div>
+          <div id="selectedEventTitle" class="card-title">Select an event</div>
+          <div id="selectedEventText" class="body-text">Radar will show the selected event’s score distribution where available.</div>
+          <div class="chart-box"><canvas id="eventRadarChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="heatmap" class="tab-section">
+      <div class="grid two-col">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Monthly Heatmap</h2>
+              <div class="panel-sub">Theme strength by month. Higher means stronger activation of that dimension.</div>
+            </div>
+          </div>
+          <div class="heatmap" id="monthlyHeatmap"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Monthly Score Comparison</h2>
+              <div class="panel-sub">Switch dimensions using the top selector.</div>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="monthBarChart"></canvas></div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:18px;">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Month-by-Month Interpretation</h2>
+            <div class="panel-sub">Narrative summaries and trigger stacks.</div>
+          </div>
+        </div>
+        <div class="grid three-col" id="monthCards"></div>
+      </div>
+    </section>
+
+    <section id="sectors" class="tab-section">
+      <div class="grid two-col">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Sector Risk vs Support Map</h2>
+              <div class="panel-sub">Positioning shows whether a domain is protected, exposed, or both.</div>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="sectorScatterChart"></canvas></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Sector Ranking</h2>
+              <div class="panel-sub">Risk activation by sector.</div>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="sectorBarChart"></canvas></div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:18px;">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Sector Intelligence Cards</h2>
+            <div class="panel-sub">Click a sector for details. Search and filters apply here.</div>
+          </div>
+        </div>
+        <div class="sector-grid" id="sectorGrid"></div>
+      </div>
+    </section>
+
+    <section id="eclipses" class="tab-section">
+      <div class="eclipse-wrap" id="eclipseCards"></div>
+      <div class="panel" style="margin-top:18px;">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Compound Eclipse Risk Logic</h2>
+            <div class="panel-sub">Why the August eclipse season is treated as the highest shock cluster.</div>
+          </div>
+        </div>
+        <div id="eclipseExplainer"></div>
+      </div>
+    </section>
+
+    <section id="logic" class="tab-section">
+      <div class="grid two-col">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Planetary Trigger Logic</h2>
+              <div class="panel-sub">Rule-style logic suitable for deterministic dashboard interpretation.</div>
+            </div>
+          </div>
+          <div style="overflow:auto;"><table class="logic-table" id="logicTable"></table></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Scoring Model</h2>
+              <div class="panel-sub">Dimension definitions and score-band reference.</div>
+            </div>
+          </div>
+          <div id="scoringModel"></div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:18px;">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Embedded Dashboard JSON</h2>
+            <div class="panel-sub">Original enriched model embedded inside this self-contained HTML file.</div>
+          </div>
+        </div>
+        <pre class="json-box" id="jsonPreview"></pre>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const DATA = JSON.parse(document.getElementById('dashboard-data').textContent);
+
+const $ = (id) => document.getElementById(id);
+const fmt = (s) => (s || '').toString().replace(/_/g, ' ').replace(/\b\w/g, m => m.toUpperCase());
+const clamp = (v) => Math.max(0, Math.min(100, Number(v || 0)));
+
+const dateFmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+const shortDateFmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' });
+const dateTimeFmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true });
+
+function parseDashboardDate(value) {
+  if (!value || typeof value !== 'string') return null;
+  const m = value.trim().match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/);
+  if (!m) return null;
+  return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4] || 0), Number(m[5] || 0));
+}
+
+function humanDate(value, opts = {}) {
+  const d = parseDashboardDate(value);
+  if (!d) return value || '';
+  const hasTime = typeof value === 'string' && /\d{2}:\d{2}/.test(value);
+  if (hasTime && !opts.noTime) return dateTimeFmt.format(d);
+  return opts.short ? shortDateFmt.format(d) : dateFmt.format(d);
+}
+
+function humanDateRange(value, opts = {}) {
+  if (!value) return '';
+  if (typeof value === 'object') {
+    const start = value.start || value.from || value.date_start || value.date;
+    const end = value.end || value.to || value.date_end || start;
+    if (start && end && start !== end) {
+      return `${humanDate(start, { short: opts.shortStart ?? true, noTime: true })}–${humanDate(end, { short: opts.shortEnd ?? false, noTime: true })}`;
+    }
+    return humanDate(start || end, opts);
+  }
+
+  let s = String(value).trim();
+  s = s.replace(/^from\s+/i, '');
+  const until = s.match(/^until\s+(\d{4}-\d{2}-\d{2})/i);
+  if (until) return `Until ${humanDate(until[1])}`;
+
+  const onward = s.match(/^(\d{4}-\d{2}-\d{2})(?:\s+\d{2}:\d{2})?\s+onward$/i);
+  if (onward) return `${humanDate(onward[1])} onward`;
+
+  const range = s.match(/(\d{4}-\d{2}-\d{2})(?:\s+\d{2}:\d{2})?\s*(?:to|→|-)\s*(\d{4}-\d{2}-\d{2})(?:\s+\d{2}:\d{2})?/i);
+  if (range) {
+    return `${humanDate(range[1], { short: true, noTime: true })}–${humanDate(range[2], { noTime: true })}`;
+  }
+
+  return humanDate(s);
+}
+
+function humanizeDatesInText(value) {
+  if (!value) return '';
+  return String(value)
+    .replace(/until\s+(\d{4}-\d{2}-\d{2})/gi, (_, d) => `until ${humanDate(d)}`)
+    .replace(/(\d{4}-\d{2}-\d{2})(?:\s+\d{2}:\d{2})?\s+onward/gi, (_, d) => `${humanDate(d)} onward`)
+    .replace(/(\d{4}-\d{2}-\d{2})(?:\s+\d{2}:\d{2})?\s*(?:to|→)\s*(\d{4}-\d{2}-\d{2})(?:\s+\d{2}:\d{2})?/gi, (_, a, b) => `${humanDate(a, { short: true })}–${humanDate(b)}`)
+    .replace(/\b(\d{4}-\d{2}-\d{2})(?:[ T](\d{2}:\d{2}))?\b/g, (m, d, t) => humanDate(t ? `${d} ${t}` : d));
+}
+
+const dateRange = (p) => humanDateRange(p);
+const shortDateRange = (p) => humanDateRange(p, { shortStart: true, shortEnd: true });
+
+const scoreKeys = [
+  'economic_impact_score','volatility_score','recovery_score','inflation_score','war_energy_score','technology_cyber_score',
+  'food_commodity_score','currency_trade_score','leadership_policy_score','public_sentiment_score','structural_drag_score','hidden_risk_score'
+];
+
+const palette = {
+  gold: '#f6c76a', blue: '#60a5fa', cyan:'#67e8f9', green:'#4ade80', red:'#fb7185', purple:'#c084fc', pink:'#f472b6', orange:'#fb923c',
+  grid: 'rgba(255,255,255,.1)', text: '#dbe5f6', muted:'#a8b3c7'
+};
+
+let charts = {};
+
+function makeChart(id, cfg) {
+  if (charts[id]) charts[id].destroy();
+  const el = $(id);
+  if (!el || !window.Chart) return;
+  charts[id] = new Chart(el, cfg);
+}
+
+function scoreColor(v, alpha = 1) {
+  v = clamp(v);
+  if (v >= 85) return `rgba(251,113,133,${alpha})`;
+  if (v >= 70) return `rgba(251,146,60,${alpha})`;
+  if (v >= 55) return `rgba(246,199,106,${alpha})`;
+  return `rgba(96,165,250,${alpha})`;
+}
+
+function chipList(items = [], max = 8) {
+  return (items || []).slice(0, max).map(t => `<span class="tag">${fmt(t)}</span>`).join('');
+}
+
+function scoreBars(scores = {}, keys = ['volatility_score','recovery_score','hidden_risk_score','food_commodity_score']) {
+  return `<div class="score-bars">` + keys.map(k => {
+    const v = clamp(scores[k]);
+    return `<div class="score-item"><span>${fmt(k.replace('_score',''))}</span><div class="bar-bg"><div class="bar-fill" style="width:${v}%; background:${scoreColor(v,.9)}"></div></div><b>${v}</b></div>`;
+  }).join('') + `</div>`;
+}
+
+function setupNavigation() {
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      $(btn.dataset.tab).classList.add('active');
+      setTimeout(resizeCharts, 50);
+    });
+  });
+}
+
+function resizeCharts() {
+  Object.values(charts).forEach(c => c && c.resize());
+}
+
+function setupHeader() {
+  const verdict = DATA.final_mundane_economic_verdict || {};
+  const kpi = DATA.kpi_summary || {};
+  $('heroTitle').textContent = verdict.headline || kpi.headline || DATA.metadata?.title || 'Global Economics Dashboard';
+  $('heroSummary').textContent = verdict.summary || '';
+  $('heroMeta').innerHTML = [
+    `Period: ${humanDateRange(DATA.analysis_context?.period, { shortStart: false, shortEnd: false })}`,
+    `Central Planet: ${kpi.central_planet || 'Jupiter'}`,
+    `Ayanamsa: ${DATA.analysis_context?.ayanamsa || 'Lahiri'}`,
+    `Model: ${DATA.metadata?.version || 'dashboard enriched'}`
+  ].map(x => `<span class="pill">${x}</span>`).join('');
+}
+
+function setupFilters() {
+  const planetSelect = $('planetFilter');
+  const planets = new Set(DATA.dashboard_ui_config?.filters?.planets || []);
+  (DATA.normalized_timeline_events || []).forEach(e => e.planet && planets.add(e.planet));
+  [...planets].sort().forEach(p => {
+    const o = document.createElement('option'); o.value = p; o.textContent = p; planetSelect.appendChild(o);
+  });
+
+  const riskSelect = $('riskFilter');
+  const risks = new Set(DATA.dashboard_ui_config?.filters?.risk_levels || ['low','medium','medium_high','high','extreme']);
+  (DATA.risk_windows || []).forEach(r => r.risk_level && risks.add(r.risk_level));
+  [...risks].forEach(r => {
+    const o = document.createElement('option'); o.value = r; o.textContent = fmt(r); riskSelect.appendChild(o);
+  });
+
+  const scoreSelect = $('scoreDimension');
+  scoreKeys.forEach(k => {
+    const o = document.createElement('option'); o.value = k; o.textContent = fmt(k.replace('_score','')); scoreSelect.appendChild(o);
+  });
+  scoreSelect.value = 'volatility_score';
+
+  ['searchBox','planetFilter','riskFilter'].forEach(id => $(id).addEventListener('input', renderFilteredViews));
+  scoreSelect.addEventListener('input', () => { renderHeatmap(); renderMonthBarChart(); });
+  $('resetBtn').addEventListener('click', () => {
+    $('searchBox').value = ''; $('planetFilter').value = 'all'; $('riskFilter').value = 'all'; $('scoreDimension').value = 'volatility_score';
+    renderFilteredViews(); renderHeatmap(); renderMonthBarChart();
+  });
+}
+
+function matchesText(obj, text) {
+  if (!text) return true;
+  return JSON.stringify(obj).toLowerCase().includes(text.toLowerCase());
+}
+
+function renderKPIs() {
+  const k = DATA.kpi_summary || {};
+  const items = [
+    ['Overall Bias', fmt(k.overall_bias), 'Protective recovery, but not a clean bull-market regime.', 'rgba(246,199,106,.25)'],
+    ['Best Support Window', humanDateRange(k.best_support_window), 'Jupiter Pushya protection phase: welfare, banks, food security.', 'rgba(74,222,128,.22)'],
+    ['Highest Shock Window', humanDateRange(k.highest_shock_window), 'Eclipses + Mars Ardra + Rahu/Ketu pressure stack.', 'rgba(251,113,133,.24)'],
+    ['Hidden Risk Window', humanDateRange(k.hidden_financial_risk_window), 'Ashlesha themes: hidden debt, traps, sanctions, toxic assets.', 'rgba(192,132,252,.24)']
+  ];
+  $('kpiGrid').innerHTML = items.map(i => `
+    <div class="kpi-card" style="--accent:${i[3]}">
+      <div class="kpi-label">${i[0]}</div>
+      <div class="kpi-value">${i[1] || '-'}</div>
+      <div class="kpi-note">${i[2]}</div>
+    </div>`).join('');
+}
+
+function renderDrivers() {
+  const k = DATA.kpi_summary || {};
+  $('driverStack').innerHTML = `
+    <div class="phase-card">
+      <div class="row-top"><div class="card-title success">Support Drivers</div><span class="date-badge">Recovery</span></div>
+      <div class="tag-row">${chipList(k.top_support_drivers || [])}</div>
+    </div>
+    <div class="phase-card" style="margin-top:12px;">
+      <div class="row-top"><div class="card-title danger">Risk Drivers</div><span class="date-badge">Shock</span></div>
+      <div class="tag-row">${chipList(k.top_risk_drivers || [], 10)}</div>
+    </div>
+    <div class="phase-card" style="margin-top:12px;">
+      <div class="row-top"><div class="card-title gold">Sensitive Domains</div><span class="date-badge">Watchlist</span></div>
+      <div class="tag-row">${chipList(k.most_sensitive_domains || [], 12)}</div>
+    </div>`;
+}
+
+function renderPhases() {
+  const phases = DATA.phase_labels || [];
+  $('phaseTimeline').innerHTML = phases.map(p => `
+    <div class="phase-card">
+      <div class="row-top">
+        <div><div class="card-title">${p.label}</div><div class="small muted">${fmt(p.net_bias)} · ${fmt(p.intensity)}</div></div>
+        <span class="date-badge">${shortDateRange(p.period)}</span>
+      </div>
+      <div class="body-text">${humanizeDatesInText(p.dashboard_summary || p.primary_transit_logic?.join(' ') || '')}</div>
+      <div class="tag-row">${chipList(p.dominant_domains || p.primary_planets || [], 8)}</div>
+      ${scoreBars(p.scores)}
+    </div>`).join('');
+}
+
+function renderRisks() {
+  const text = $('searchBox').value;
+  const risk = $('riskFilter').value;
+  const risks = (DATA.risk_windows || []).filter(r => (risk === 'all' || r.risk_level === risk) && matchesText(r, text));
+  $('riskStrip').innerHTML = risks.map(r => `
+    <div class="risk-card">
+      <div class="row-top">
+        <div><div class="card-title">${fmt(r.risk_type)}</div><div class="small muted">${fmt(r.risk_level)} · score ${r.risk_score}</div></div>
+        <span class="date-badge" style="background:${scoreColor(r.risk_score,.95)}; color:#09111f;">${shortDateRange(r.period)}</span>
+      </div>
+      <div class="body-text">${humanizeDatesInText(r.dashboard_summary || '')}</div>
+      <div class="tag-row">${chipList(r.trigger_stack || [], 7)}</div>
+      <div class="tag-row">${chipList(r.watch_for || [], 7)}</div>
+    </div>`).join('') || '<div class="muted">No risk windows match the current filters.</div>';
+}
+
+function renderPhaseLineChart() {
+  const phases = DATA.phase_labels || [];
+  const labels = phases.map(p => p.label.replace(/ under | and | with /g, '\n'));
+  makeChart('phaseLineChart', {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [
+        { label: 'Recovery', data: phases.map(p => p.scores?.recovery_score || 0), borderColor: palette.green, backgroundColor: 'rgba(74,222,128,.12)', tension:.35, fill:true },
+        { label: 'Volatility', data: phases.map(p => p.scores?.volatility_score || 0), borderColor: palette.red, backgroundColor: 'rgba(251,113,133,.1)', tension:.35, fill:true },
+        { label: 'Hidden Risk', data: phases.map(p => p.scores?.hidden_risk_score || 0), borderColor: palette.purple, backgroundColor: 'rgba(192,132,252,.1)', tension:.35, fill:true },
+        { label: 'Food/Commodity', data: phases.map(p => p.scores?.food_commodity_score || 0), borderColor: palette.gold, backgroundColor: 'rgba(246,199,106,.1)', tension:.35, fill:false }
+      ]
+    },
+    options: chartOptions('score')
+  });
+}
+
+function chartOptions(yTitle='score') {
+  return {
+    responsive:true,
+    maintainAspectRatio:false,
+    plugins: {
+      legend: { labels: { color: palette.text, usePointStyle:true, boxWidth: 8 } },
+      tooltip: { backgroundColor: 'rgba(4,9,18,.95)', borderColor:'rgba(255,255,255,.16)', borderWidth:1, titleColor:'#fff', bodyColor:'#dbe5f6' }
+    },
+    scales: {
+      x: { ticks: { color: palette.muted, font: { size: 11 } }, grid: { color: 'rgba(255,255,255,.05)' } },
+      y: { min:0, max:100, title: { display:true, text:yTitle, color:palette.muted }, ticks: { color: palette.muted }, grid: { color: palette.grid } }
+    }
+  };
+}
+
+function renderEvents() {
+  const text = $('searchBox').value;
+  const planet = $('planetFilter').value;
+  const risk = $('riskFilter').value;
+  let events = DATA.normalized_timeline_events || [];
+  events = events.filter(e => (planet === 'all' || e.planet === planet || (e.primary_planets || []).includes(planet)) && matchesText(e, text));
+  if (risk !== 'all') events = events.filter(e => e.economic_weight === risk || e.risk_level === risk || JSON.stringify(e).includes(risk));
+
+  $('eventTimeline').innerHTML = events.map((e, idx) => `
+    <div class="event-card" data-event-index="${idx}" data-event-id="${e.event_id}">
+      <div class="row-top">
+        <div><div class="card-title">${e.title || fmt(e.event_type)}</div><div class="small muted">${fmt(e.event_type)} · ${e.planet || 'multi-signal'} · ${fmt(e.economic_weight || e.risk_level || '')}</div></div>
+        <span class="date-badge">${e.date_start ? shortDateRange({start:e.date_start, end:e.date_end || e.date_start}) : humanDate(e.datetime_local || e.date || '')}</span>
+      </div>
+      <div class="body-text">${humanizeDatesInText(e.dashboard_summary || e.mundane_economic_indication || '')}</div>
+      <div class="tag-row">${chipList(e.primary_tags || e.affected_sectors || e.interpretation_tags || [], 8)}</div>
+    </div>`).join('') || '<div class="muted">No events match the current filters.</div>';
+
+  document.querySelectorAll('.event-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const id = card.dataset.eventId;
+      const event = (DATA.normalized_timeline_events || []).find(x => x.event_id === id);
+      renderEventRadar(event);
+    });
+  });
+
+  renderEventRadar(events[0]);
+}
+
+function renderEventRadar(event) {
+  if (!event) return;
+  $('selectedEventTitle').textContent = event.title || fmt(event.event_type);
+  $('selectedEventText').textContent = humanizeDatesInText(event.dashboard_summary || event.mundane_economic_indication || 'No summary available.');
+  const scores = event.scores || {};
+  const keys = ['volatility_score','recovery_score','hidden_risk_score','war_energy_score','currency_trade_score','food_commodity_score'];
+  makeChart('eventRadarChart', {
+    type:'radar',
+    data: {
+      labels: keys.map(k => fmt(k.replace('_score',''))),
+      datasets: [{
+        label: 'Activation',
+        data: keys.map(k => scores[k] || 0),
+        borderColor: palette.gold,
+        backgroundColor: 'rgba(246,199,106,.18)',
+        pointBackgroundColor: palette.gold
+      }]
+    },
+    options: {
+      responsive:true, maintainAspectRatio:false,
+      plugins: { legend: { labels: { color: palette.text } } },
+      scales: { r: { min:0, max:100, ticks: { color: palette.muted, backdropColor:'transparent' }, pointLabels: { color: palette.text }, grid: { color: palette.grid }, angleLines: { color: palette.grid } } }
+    }
+  });
+}
+
+function renderHeatmap() {
+  const months = DATA.monthly_synthesis?.months || [];
+  const selected = $('scoreDimension').value || 'volatility_score';
+  const dims = ['volatility_score','recovery_score','hidden_risk_score','war_energy_score','currency_trade_score','food_commodity_score','structural_drag_score'];
+  const displayDims = dims.includes(selected) ? [selected, ...dims.filter(d => d !== selected).slice(0,6)] : dims;
+
+  $('monthlyHeatmap').innerHTML = `<div class="heat-cell head">Dimension</div>` + months.map(m => `<div class="heat-cell head">${m.month}<span class="small muted">${m.label}</span></div>`).join('') +
+    displayDims.map(d => `<div class="heat-cell"><div class="heat-dim">${fmt(d.replace('_score',''))}</div></div>` + months.map(m => {
+      const v = clamp(m.scores?.[d]);
+      return `<div class="heat-cell" style="background:linear-gradient(135deg, ${scoreColor(v,.28)}, rgba(255,255,255,.045)); border-color:${scoreColor(v,.38)}"><div class="heat-val">${v}</div><div class="small muted">${v >= 80 ? 'Very High' : v >= 65 ? 'High' : v >= 50 ? 'Moderate' : 'Low'}</div></div>`;
+    }).join('')).join('');
+}
+
+function renderMonthBarChart() {
+  const months = DATA.monthly_synthesis?.months || [];
+  const key = $('scoreDimension').value || 'volatility_score';
+  makeChart('monthBarChart', {
+    type:'bar',
+    data: {
+      labels: months.map(m => m.month),
+      datasets: [{
+        label: fmt(key.replace('_score','')),
+        data: months.map(m => m.scores?.[key] || 0),
+        backgroundColor: months.map(m => scoreColor(m.scores?.[key] || 0, .72)),
+        borderColor: months.map(m => scoreColor(m.scores?.[key] || 0, 1)),
+        borderWidth: 1
+      }]
+    },
+    options: chartOptions('activation')
+  });
+}
+
+function renderMonthCards() {
+  const months = DATA.monthly_synthesis?.months || [];
+  $('monthCards').innerHTML = months.map(m => `
+    <div class="phase-card">
+      <div class="row-top">
+        <div><div class="card-title">${m.month} · ${m.label}</div><div class="small muted">${fmt(m.net_bias)}</div></div>
+        <span class="date-badge">${m.scores?.economic_impact_score || 0}</span>
+      </div>
+      <div class="body-text">${humanizeDatesInText(m.dashboard_summary || '')}</div>
+      <div class="tag-row">${chipList(m.dominant_triggers || [], 7)}</div>
+      ${scoreBars(m.scores, ['recovery_score','volatility_score','hidden_risk_score'])}
+    </div>`).join('');
+}
+
+function renderSectorCharts() {
+  const sectors = DATA.sector_analysis?.sectors || [];
+  makeChart('sectorScatterChart', {
+    type:'scatter',
+    data: {
+      datasets: [{
+        label: 'Sector',
+        data: sectors.map(s => ({ x: s.risk_score, y: s.support_score, label: s.label })),
+        backgroundColor: sectors.map(s => scoreColor(s.risk_score, .75)),
+        borderColor: sectors.map(s => scoreColor(s.support_score, 1)),
+        pointRadius: 8,
+        pointHoverRadius: 11
+      }]
+    },
+    options: {
+      ...chartOptions('support score'),
+      plugins: {
+        ...chartOptions().plugins,
+        tooltip: {
+          callbacks: { label: ctx => `${ctx.raw.label} · Risk ${ctx.raw.x} · Support ${ctx.raw.y}` },
+          backgroundColor: 'rgba(4,9,18,.95)', borderColor:'rgba(255,255,255,.16)', borderWidth:1
+        },
+        legend: { display:false }
+      },
+      scales: {
+        x: { min:0, max:100, title: { display:true, text:'risk score', color:palette.muted }, ticks: { color:palette.muted }, grid: { color:palette.grid } },
+        y: { min:0, max:100, title: { display:true, text:'support score', color:palette.muted }, ticks: { color:palette.muted }, grid: { color:palette.grid } }
+      }
+    }
+  });
+
+  const sorted = [...sectors].sort((a,b) => b.risk_score - a.risk_score);
+  makeChart('sectorBarChart', {
+    type:'bar',
+    data: {
+      labels: sorted.map(s => s.label),
+      datasets: [
+        { label:'Risk', data: sorted.map(s => s.risk_score), backgroundColor:'rgba(251,113,133,.68)' },
+        { label:'Support', data: sorted.map(s => s.support_score), backgroundColor:'rgba(74,222,128,.58)' }
+      ]
+    },
+    options: {
+      indexAxis:'y',
+      ...chartOptions('score'),
+      scales: {
+        x: { min:0, max:100, ticks:{ color:palette.muted }, grid:{ color:palette.grid } },
+        y: { ticks:{ color:palette.muted, font:{size:10} }, grid:{ color:'rgba(255,255,255,.04)' } }
+      }
+    }
+  });
+}
+
+function renderSectors() {
+  const text = $('searchBox').value;
+  const sectors = (DATA.sector_analysis?.sectors || []).filter(s => matchesText(s, text));
+  $('sectorGrid').innerHTML = sectors.map(s => `
+    <div class="sector-card">
+      <div class="sector-title">${s.label}</div>
+      <div class="small muted" style="margin-top:4px;">${fmt(s.net_bias)}</div>
+      <div class="mini-metrics">
+        <div class="metric-box"><div class="metric-label">Support</div><div class="metric-value success">${s.support_score}</div></div>
+        <div class="metric-box"><div class="metric-label">Risk</div><div class="metric-value danger">${s.risk_score}</div></div>
+      </div>
+      <div class="body-text">${humanizeDatesInText(s.dashboard_summary || '')}</div>
+      <div class="tag-row">${chipList(s.primary_planets || [], 5)}</div>
+      <div class="tag-row">${chipList(s.signals || [], 3)}</div>
+    </div>`).join('') || '<div class="muted">No sectors match the current search.</div>';
+}
+
+function renderEclipses() {
+  const e = DATA.eclipse_analysis || {};
+  const solar = e.solar_eclipse_2026_08_12 || {};
+  const lunar = e.lunar_eclipse_2026_08_28 || {};
+  const card = (x, kind) => `
+    <div class="eclipse-card ${kind}">
+      <div class="eclipse-orb"></div>
+      <div class="eclipse-content">
+        <span class="eyebrow">${x.type || fmt(kind + ' eclipse')}</span>
+        <div class="big-date">${humanDate(x.date || '')}</div>
+        <div class="card-title">${fmt(x.economic_theme || '')}</div>
+        <div class="body-text">${humanizeDatesInText(x.mundane_interpretation || '')}</div>
+        <div class="divider"></div>
+        <div class="small muted">Combined Signature</div>
+        <div class="tag-row">${chipList(x.combined_signature || [], 6)}</div>
+        <div class="small muted" style="margin-top:14px;">High Risk Domains</div>
+        <div class="tag-row">${chipList(x.high_risk_domains || [], 10)}</div>
+      </div>
+    </div>`;
+  $('eclipseCards').innerHTML = card(solar, 'solar') + card(lunar, 'lunar');
+  $('eclipseExplainer').innerHTML = `
+    <div class="grid three-col">
+      <div class="phase-card"><div class="card-title">Solar Shock</div><div class="body-text">${solar.economic_theme ? fmt(solar.economic_theme) : ''}. Ashlesha emphasizes hidden control, debt traps, liquidity secrecy and toxic assets.</div></div>
+      <div class="phase-card"><div class="card-title">Rahu Resource Shift</div><div class="body-text">Rahu in Dhanishtha shifts risk toward metals, oil, mining, resource conflict and military-industrial expansion.</div></div>
+      <div class="phase-card"><div class="card-title">Leadership Confidence</div><div class="body-text">Ketu in Magha weakens old authority, sovereign prestige and leadership legitimacy, increasing market leadership-risk premium.</div></div>
+    </div>`;
+}
+
+function renderLogic() {
+  const logic = DATA.planetary_trigger_logic || {};
+  const rows = [];
+  Object.entries(logic).forEach(([key, value]) => {
+    if (Array.isArray(value)) value.forEach(v => rows.push([fmt(key), v.trigger || v.condition || v.rule || v.planet || key, v.dashboard_result || v.result || v.meaning || JSON.stringify(v)]));
+    else if (typeof value === 'object') rows.push([fmt(key), value.trigger || value.condition || key, value.dashboard_result || value.meaning || value.interpretation || JSON.stringify(value)]);
+    else rows.push([fmt(key), key, value]);
+  });
+  $('logicTable').innerHTML = `<thead><tr><th>Layer</th><th>Trigger</th><th>Dashboard Result</th></tr></thead><tbody>` + rows.slice(0,40).map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('') + `</tbody>`;
+
+  const sm = DATA.scoring_model || {};
+  const defs = sm.dimension_definitions || {};
+  const bands = sm.score_bands || {};
+  $('scoringModel').innerHTML = `
+    <div class="phase-card"><div class="card-title">Scale</div><div class="body-text">${sm.score_scale?.interpretation || ''}</div></div>
+    <div class="divider"></div>
+    <div class="score-bars">
+      ${Object.entries(defs).map(([k,v]) => `<div class="phase-card"><div class="card-title">${fmt(k.replace('_score',''))}</div><div class="body-text">${v}</div></div>`).join('')}
+    </div>
+    <div class="divider"></div>
+    <div class="tag-row">${Object.entries(bands).map(([k,v]) => `<span class="tag">${fmt(k)}: ${JSON.stringify(v)}</span>`).join('')}</div>
+  `;
+  $('jsonPreview').textContent = JSON.stringify(DATA, null, 2).slice(0, 60000) + '\n\n...preview truncated inside UI for performance. The full JSON is embedded in the HTML source.';
+}
+
+function renderFilteredViews() {
+  renderRisks();
+  renderEvents();
+  renderSectors();
+}
+
+function init() {
+  setupNavigation();
+  setupHeader();
+  setupFilters();
+  renderKPIs();
+  renderDrivers();
+  renderPhases();
+  renderRisks();
+  renderPhaseLineChart();
+  renderEvents();
+  renderHeatmap();
+  renderMonthBarChart();
+  renderMonthCards();
+  renderSectorCharts();
+  renderSectors();
+  renderEclipses();
+  renderLogic();
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
